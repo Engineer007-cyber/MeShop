@@ -1,6 +1,10 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
-const baseQuery = fetchBaseQuery({ baseUrl: '/api', credentials: 'include' });
+// Showcase build (npm run build:vitrine): built-in demo data instead of the API.
+const baseQuery =
+  import.meta.env.VITE_DEMO === 'true'
+    ? async (args) => (await import('../demo')).demoBaseQuery(args)
+    : fetchBaseQuery({ baseUrl: '/api', credentials: 'include' });
 
 const clean = (params = {}) =>
   Object.fromEntries(Object.entries(params).filter(([, v]) => v !== undefined && v !== null && v !== ''));

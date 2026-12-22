@@ -1,0 +1,1947 @@
+{
+ "config": {
+  "currency": "EUR",
+  "taxRate": 0.2,
+  "freeShippingThreshold": 50,
+  "shippingMethods": [
+   {
+    "id": "standard",
+    "label": "Standard (3-5 jours)",
+    "price": 4.99
+   },
+   {
+    "id": "express",
+    "label": "Express (24-48h)",
+    "price": 12.99
+   }
+  ],
+  "gateways": {
+   "Stripe": false,
+   "Razorpay": false,
+   "Mock": true
+  },
+  "googleClientId": null,
+  "lowStockThreshold": 5
+ },
+ "categories": [
+  {
+   "_id": "6b2a9238d921fc6d2a128ede",
+   "name": "Vêtements",
+   "slug": "vetements",
+   "description": "Robes, blazers et tenues élégantes.",
+   "image": "/uploads/seed/blazer-ivoire.webp",
+   "icon": "fa-shirt",
+   "order": 1,
+   "isActive": true,
+   "createdAt": "2026-12-22T15:07:37.001Z",
+   "productCount": 7
+  },
+  {
+   "_id": "6b2a9239d921fc6d2a128edf",
+   "name": "Beauté",
+   "slug": "beaute",
+   "description": "Maquillage et soins.",
+   "image": "/uploads/seed/coffret-maquillage.webp",
+   "icon": "fa-wand-magic-sparkles",
+   "order": 2,
+   "isActive": true,
+   "createdAt": "2026-12-22T15:07:37.003Z",
+   "productCount": 4
+  },
+  {
+   "_id": "6b2a9239d921fc6d2a128ee0",
+   "name": "Bijoux",
+   "slug": "bijoux",
+   "description": "Colliers, bagues et montres.",
+   "image": "/uploads/seed/bijoux.webp",
+   "icon": "fa-gem",
+   "order": 3,
+   "isActive": true,
+   "createdAt": "2026-12-22T15:07:37.003Z",
+   "productCount": 4
+  },
+  {
+   "_id": "6b2a9239d921fc6d2a128ee1",
+   "name": "Accessoires",
+   "slug": "accessoires",
+   "description": "Sacs et accessoires esthétiques.",
+   "image": "/uploads/seed/sac-meshop.webp",
+   "icon": "fa-bag-shopping",
+   "order": 4,
+   "isActive": true,
+   "createdAt": "2026-12-22T15:07:37.003Z",
+   "productCount": 1
+  }
+ ],
+ "banners": [
+  {
+   "_id": "6b2a923ad921fc6d2a128f13",
+   "title": "Tombez amoureux du shopping avec MeShop",
+   "subtitle": "Mode, beauté et bijoux sélectionnés avec soin. Livraison offerte dès 50 €.",
+   "image": "/uploads/seed/hero-shopping.webp",
+   "ctaText": "Acheter maintenant",
+   "ctaLink": "/shop",
+   "placement": "hero",
+   "order": 1,
+   "isActive": true,
+   "createdAt": "2026-12-22T15:07:38.959Z"
+  },
+  {
+   "_id": "6b2a923ad921fc6d2a128f14",
+   "title": "La collection Soirée est arrivée",
+   "subtitle": "Paillettes, satin et couleurs vibrantes pour briller à chaque fête.",
+   "image": "/uploads/seed/hero-soiree.webp",
+   "ctaText": "Explorer la collection",
+   "ctaLink": "/shop?category=vetements",
+   "placement": "hero",
+   "order": 2,
+   "isActive": true,
+   "createdAt": "2026-12-22T15:07:38.959Z"
+  },
+  {
+   "_id": "6b2a923ad921fc6d2a128f15",
+   "title": "Beauté : l’éclat au quotidien",
+   "subtitle": "Rouges à lèvres, vernis et poudres pour sublimer votre style.",
+   "image": "/uploads/seed/hero-beaute.webp",
+   "ctaText": "Découvrir",
+   "ctaLink": "/shop?category=beaute",
+   "placement": "hero",
+   "order": 3,
+   "isActive": true,
+   "createdAt": "2026-12-22T15:07:38.959Z"
+  },
+  {
+   "_id": "6b2a923ad921fc6d2a128f16",
+   "title": "Vente flash Soirée",
+   "subtitle": "La robe pailletée argent à prix doux.",
+   "image": "/uploads/seed/robe-argent.webp",
+   "ctaText": "J’en profite",
+   "ctaLink": "/product/robe-de-soiree-pailletee-argent",
+   "placement": "deal",
+   "discountLabel": "-25 %",
+   "order": 1,
+   "isActive": true,
+   "createdAt": "2026-12-22T15:07:38.959Z",
+   "endsInDays": 3
+  },
+  {
+   "_id": "6b2a923ad921fc6d2a128f17",
+   "title": "Semaine des bijoux",
+   "subtitle": "Code BIJOUX15 : -15 % dès 50 € d’achat.",
+   "image": "/uploads/seed/bagues.webp",
+   "ctaText": "Voir les bijoux",
+   "ctaLink": "/shop?category=bijoux",
+   "placement": "deal",
+   "discountLabel": "-15 %",
+   "order": 2,
+   "isActive": true,
+   "createdAt": "2026-12-22T15:07:38.959Z",
+   "endsInDays": 5
+  },
+  {
+   "_id": "6b2a923ad921fc6d2a128f18",
+   "title": "Rouge Passion",
+   "subtitle": "Dernières pièces disponibles !",
+   "image": "/uploads/seed/hero-rouge.webp",
+   "ctaText": "Vite !",
+   "ctaLink": "/product/robe-rouge-passion",
+   "placement": "deal",
+   "discountLabel": "Stock limité",
+   "order": 3,
+   "isActive": true,
+   "createdAt": "2026-12-22T15:07:38.959Z",
+   "endsInDays": 2
+  }
+ ],
+ "products": [
+  {
+   "ratings": {
+    "average": 4.2,
+    "count": 5
+   },
+   "_id": "6b2a923ad921fc6d2a128f12",
+   "title": "Tote Bag MeShop Violet",
+   "slug": "tote-bag-meshop-violet",
+   "description": "Le sac emblématique MeShop, en papier kraft renforcé violet avec cœur. Pour emporter vos coups de cœur partout.",
+   "brand": "MeShop",
+   "category": {
+    "_id": "6b2a9239d921fc6d2a128ee1",
+    "name": "Accessoires",
+    "slug": "accessoires"
+   },
+   "price": 29.9,
+   "stockSKU": 40,
+   "images": [
+    "/uploads/seed/sac-meshop.webp"
+   ],
+   "attributes": [
+    {
+     "name": "Dimensions",
+     "value": "38 × 30 × 12 cm"
+    }
+   ],
+   "sold": 12,
+   "isFeatured": true,
+   "isActive": true,
+   "variants": [],
+   "createdAt": "2026-12-22T15:07:38.913Z",
+   "effectivePrice": 29.9,
+   "stockStatus": "in_stock"
+  },
+  {
+   "ratings": {
+    "average": 4.8,
+    "count": 4
+   },
+   "_id": "6b2a923ad921fc6d2a128f11",
+   "title": "Montre Dorée Classique",
+   "slug": "montre-doree-classique",
+   "description": "Montre à cadran nacré et bracelet maillons dorés. Mouvement quartz, étanche 3 ATM.",
+   "brand": "Éclat d’Or",
+   "category": {
+    "_id": "6b2a9239d921fc6d2a128ee0",
+    "name": "Bijoux",
+    "slug": "bijoux"
+   },
+   "price": 129,
+   "discountPrice": 109,
+   "stockSKU": 0,
+   "images": [
+    "/uploads/seed/montre.webp"
+   ],
+   "attributes": [
+    {
+     "name": "Diamètre",
+     "value": "32 mm"
+    }
+   ],
+   "sold": 13,
+   "isFeatured": false,
+   "isActive": true,
+   "variants": [],
+   "createdAt": "2026-12-22T15:07:38.909Z",
+   "effectivePrice": 109,
+   "stockStatus": "out_of_stock"
+  },
+  {
+   "ratings": {
+    "average": 4,
+    "count": 2
+   },
+   "_id": "6b2a923ad921fc6d2a128f0d",
+   "title": "Bagues Trio Or",
+   "slug": "bagues-trio-or",
+   "description": "Lot de bagues dorées serties de pierres colorées, à porter seules ou accumulées.",
+   "brand": "Éclat d’Or",
+   "category": {
+    "_id": "6b2a9239d921fc6d2a128ee0",
+    "name": "Bijoux",
+    "slug": "bijoux"
+   },
+   "price": 59,
+   "stockSKU": 17,
+   "variants": [
+    {
+     "sku": "BAG-52",
+     "name": "Taille 52",
+     "options": {
+      "taille": "52"
+     },
+     "stock": 6,
+     "_id": "6b2a923ad921fc6d2a128f0e"
+    },
+    {
+     "sku": "BAG-54",
+     "name": "Taille 54",
+     "options": {
+      "taille": "54"
+     },
+     "stock": 8,
+     "_id": "6b2a923ad921fc6d2a128f0f"
+    },
+    {
+     "sku": "BAG-56",
+     "name": "Taille 56",
+     "options": {
+      "taille": "56"
+     },
+     "stock": 3,
+     "_id": "6b2a923ad921fc6d2a128f10"
+    }
+   ],
+   "images": [
+    "/uploads/seed/bagues.webp"
+   ],
+   "attributes": [
+    {
+     "name": "Métal",
+     "value": "Acier inoxydable doré"
+    }
+   ],
+   "sold": 14,
+   "isFeatured": false,
+   "isActive": true,
+   "createdAt": "2026-12-22T15:07:38.901Z",
+   "effectivePrice": 59,
+   "stockStatus": "in_stock",
+   "endsInDays": 5
+  },
+  {
+   "ratings": {
+    "average": 4.5,
+    "count": 2
+   },
+   "_id": "6b2a923ad921fc6d2a128f0c",
+   "title": "Pendentif Améthyste Doré",
+   "slug": "pendentif-amethyste-dore",
+   "description": "Double chaîne fine et pendentif pierre violette, en écho à l’univers MeShop.",
+   "brand": "Éclat d’Or",
+   "category": {
+    "_id": "6b2a9239d921fc6d2a128ee0",
+    "name": "Bijoux",
+    "slug": "bijoux"
+   },
+   "price": 79,
+   "stockSKU": 9,
+   "images": [
+    "/uploads/seed/pendentif.webp"
+   ],
+   "attributes": [
+    {
+     "name": "Longueur",
+     "value": "42 + 5 cm"
+    }
+   ],
+   "sold": 14,
+   "isFeatured": false,
+   "isActive": true,
+   "variants": [],
+   "createdAt": "2026-12-22T15:07:38.896Z",
+   "effectivePrice": 79,
+   "stockStatus": "in_stock"
+  },
+  {
+   "ratings": {
+    "average": 4.3,
+    "count": 3
+   },
+   "_id": "6b2a923ad921fc6d2a128f0b",
+   "title": "Collier Rubis Royal",
+   "slug": "collier-rubis-royal",
+   "description": "Collier plastron doré orné de pierres rouges façon rubis. Une pièce statement pour les grandes occasions.",
+   "brand": "Éclat d’Or",
+   "category": {
+    "_id": "6b2a9239d921fc6d2a128ee0",
+    "name": "Bijoux",
+    "slug": "bijoux"
+   },
+   "price": 149,
+   "stockSKU": 5,
+   "images": [
+    "/uploads/seed/collier-rubis.webp"
+   ],
+   "attributes": [
+    {
+     "name": "Métal",
+     "value": "Laiton plaqué or 18 carats"
+    }
+   ],
+   "sold": 8,
+   "isFeatured": true,
+   "isActive": true,
+   "variants": [],
+   "createdAt": "2026-12-22T15:07:38.891Z",
+   "effectivePrice": 149,
+   "stockStatus": "low_stock"
+  },
+  {
+   "ratings": {
+    "average": 4.5,
+    "count": 4
+   },
+   "_id": "6b2a923ad921fc6d2a128f0a",
+   "title": "Coffret Maquillage Essentiel",
+   "slug": "coffret-maquillage-essentiel",
+   "description": "Le kit complet : rouge à lèvres, deux vernis, poudre perles et pinceau kabuki. L’idée cadeau parfaite.",
+   "brand": "Lumière Beauté",
+   "category": {
+    "_id": "6b2a9239d921fc6d2a128edf",
+    "name": "Beauté",
+    "slug": "beaute"
+   },
+   "price": 59.9,
+   "stockSKU": 12,
+   "images": [
+    "/uploads/seed/coffret-maquillage.webp",
+    "/uploads/seed/rouge-a-levres.webp",
+    "/uploads/seed/vernis.webp",
+    "/uploads/seed/poudre-perles.webp"
+   ],
+   "attributes": [
+    {
+     "name": "Contenu",
+     "value": "5 produits"
+    }
+   ],
+   "sold": 13,
+   "isFeatured": true,
+   "isActive": true,
+   "variants": [],
+   "createdAt": "2026-12-22T15:07:38.881Z",
+   "effectivePrice": 59.9,
+   "stockStatus": "in_stock"
+  },
+  {
+   "ratings": {
+    "average": 4,
+    "count": 5
+   },
+   "_id": "6b2a923ad921fc6d2a128f09",
+   "title": "Poudre Perles Bonne Mine",
+   "slug": "poudre-perles-bonne-mine",
+   "description": "Perles de poudre illuminatrices pour un teint frais et un effet bonne mine naturel.",
+   "brand": "Lumière Beauté",
+   "category": {
+    "_id": "6b2a9239d921fc6d2a128edf",
+    "name": "Beauté",
+    "slug": "beaute"
+   },
+   "price": 24.9,
+   "discountPrice": 19.9,
+   "stockSKU": 22,
+   "images": [
+    "/uploads/seed/poudre-perles.webp"
+   ],
+   "attributes": [
+    {
+     "name": "Contenance",
+     "value": "25 g"
+    }
+   ],
+   "sold": 14,
+   "isFeatured": false,
+   "isActive": true,
+   "variants": [],
+   "createdAt": "2026-12-22T15:07:38.875Z",
+   "effectivePrice": 19.9,
+   "stockStatus": "in_stock"
+  },
+  {
+   "ratings": {
+    "average": 4.3,
+    "count": 3
+   },
+   "_id": "6b2a923ad921fc6d2a128f05",
+   "title": "Vernis à Ongles Glossy",
+   "slug": "vernis-a-ongles-glossy",
+   "description": "Vernis effet gel ultra-brillant, séchage rapide et application facile.",
+   "brand": "Lumière Beauté",
+   "category": {
+    "_id": "6b2a9239d921fc6d2a128edf",
+    "name": "Beauté",
+    "slug": "beaute"
+   },
+   "price": 9.9,
+   "stockSKU": 48,
+   "variants": [
+    {
+     "sku": "VRN-ROS",
+     "name": "Rose bonbon",
+     "options": {
+      "teinte": "Rose bonbon"
+     },
+     "stock": 30,
+     "_id": "6b2a923ad921fc6d2a128f06"
+    },
+    {
+     "sku": "VRN-COR",
+     "name": "Corail",
+     "options": {
+      "teinte": "Corail"
+     },
+     "stock": 18,
+     "_id": "6b2a923ad921fc6d2a128f07"
+    },
+    {
+     "sku": "VRN-NUD",
+     "name": "Pêche",
+     "options": {
+      "teinte": "Pêche"
+     },
+     "stock": 0,
+     "_id": "6b2a923ad921fc6d2a128f08"
+    }
+   ],
+   "images": [
+    "/uploads/seed/vernis.webp"
+   ],
+   "attributes": [
+    {
+     "name": "Contenance",
+     "value": "10 ml"
+    }
+   ],
+   "sold": 10,
+   "isFeatured": false,
+   "isActive": true,
+   "createdAt": "2026-12-22T15:07:38.872Z",
+   "effectivePrice": 9.9,
+   "stockStatus": "in_stock"
+  },
+  {
+   "ratings": {
+    "average": 3,
+    "count": 1
+   },
+   "_id": "6b2a923ad921fc6d2a128f01",
+   "title": "Rouge à Lèvres Velours",
+   "slug": "rouge-a-levres-velours",
+   "description": "Rouge à lèvres au fini velours mat, tenue 12h et soin à l’huile de jojoba.",
+   "brand": "Lumière Beauté",
+   "category": {
+    "_id": "6b2a9239d921fc6d2a128edf",
+    "name": "Beauté",
+    "slug": "beaute"
+   },
+   "price": 19.9,
+   "stockSKU": 43,
+   "variants": [
+    {
+     "sku": "RAL-FRA",
+     "name": "Framboise",
+     "options": {
+      "teinte": "Framboise"
+     },
+     "stock": 25,
+     "_id": "6b2a923ad921fc6d2a128f02"
+    },
+    {
+     "sku": "RAL-COR",
+     "name": "Corail",
+     "options": {
+      "teinte": "Corail"
+     },
+     "stock": 14,
+     "_id": "6b2a923ad921fc6d2a128f03"
+    },
+    {
+     "sku": "RAL-NUD",
+     "name": "Nude rosé",
+     "options": {
+      "teinte": "Nude rosé"
+     },
+     "stock": 4,
+     "_id": "6b2a923ad921fc6d2a128f04"
+    }
+   ],
+   "images": [
+    "/uploads/seed/rouge-a-levres.webp"
+   ],
+   "attributes": [
+    {
+     "name": "Fini",
+     "value": "Mat velours"
+    },
+    {
+     "name": "Contenance",
+     "value": "3,5 g"
+    }
+   ],
+   "sold": 13,
+   "isFeatured": true,
+   "isActive": true,
+   "createdAt": "2026-12-22T15:07:38.865Z",
+   "effectivePrice": 19.9,
+   "stockStatus": "in_stock"
+  },
+  {
+   "ratings": {
+    "average": 0,
+    "count": 0
+   },
+   "_id": "6b2a923ad921fc6d2a128f00",
+   "title": "Robe Rouge Passion",
+   "slug": "robe-rouge-passion",
+   "description": "Robe rouge à bretelles et corsage plissé, taille ajustée. La pièce audacieuse de votre garde-robe.",
+   "brand": "Nuit Étoilée",
+   "category": {
+    "_id": "6b2a9238d921fc6d2a128ede",
+    "name": "Vêtements",
+    "slug": "vetements"
+   },
+   "price": 69.9,
+   "stockSKU": 3,
+   "images": [
+    "/uploads/seed/robe-rouge.webp"
+   ],
+   "attributes": [
+    {
+     "name": "Matière",
+     "value": "Mousseline"
+    },
+    {
+     "name": "Taille unique",
+     "value": "S/M"
+    }
+   ],
+   "sold": 12,
+   "isFeatured": false,
+   "isActive": true,
+   "variants": [],
+   "createdAt": "2026-12-22T15:07:38.854Z",
+   "effectivePrice": 69.9,
+   "stockStatus": "low_stock"
+  },
+  {
+   "ratings": {
+    "average": 4.7,
+    "count": 3
+   },
+   "_id": "6b2a923ad921fc6d2a128efb",
+   "title": "Robe de Soirée Pailletée Argent",
+   "slug": "robe-de-soiree-pailletee-argent",
+   "description": "Robe courte à fines bretelles entièrement brodée de sequins argentés. Brillez à toutes vos fêtes !",
+   "brand": "Nuit Étoilée",
+   "category": {
+    "_id": "6b2a9238d921fc6d2a128ede",
+    "name": "Vêtements",
+    "slug": "vetements"
+   },
+   "price": 119,
+   "discountPrice": 89,
+   "stockSKU": 10,
+   "variants": [
+    {
+     "sku": "RB-ARG-S",
+     "name": "Taille S",
+     "options": {
+      "taille": "S"
+     },
+     "stock": 3,
+     "_id": "6b2a923ad921fc6d2a128efc"
+    },
+    {
+     "sku": "RB-ARG-M",
+     "name": "Taille M",
+     "options": {
+      "taille": "M"
+     },
+     "stock": 4,
+     "_id": "6b2a923ad921fc6d2a128efd"
+    },
+    {
+     "sku": "RB-ARG-L",
+     "name": "Taille L",
+     "options": {
+      "taille": "L"
+     },
+     "stock": 2,
+     "_id": "6b2a923ad921fc6d2a128efe"
+    },
+    {
+     "sku": "RB-ARG-XL",
+     "name": "Taille XL",
+     "options": {
+      "taille": "XL"
+     },
+     "stock": 1,
+     "_id": "6b2a923ad921fc6d2a128eff"
+    }
+   ],
+   "images": [
+    "/uploads/seed/robe-argent.webp"
+   ],
+   "attributes": [
+    {
+     "name": "Matière",
+     "value": "Tulle & sequins"
+    },
+    {
+     "name": "Longueur",
+     "value": "Courte"
+    }
+   ],
+   "sold": 7,
+   "isFeatured": true,
+   "isActive": true,
+   "createdAt": "2026-12-22T15:07:38.848Z",
+   "effectivePrice": 89,
+   "stockStatus": "in_stock",
+   "endsInDays": 3
+  },
+  {
+   "ratings": {
+    "average": 5,
+    "count": 1
+   },
+   "_id": "6b2a923ad921fc6d2a128ef6",
+   "title": "Tailleur Camel Signature",
+   "slug": "tailleur-camel-signature",
+   "description": "Ensemble veste cintrée et pantalon taille haute à ceinture nouée. L’élégance professionnelle, version chaleureuse.",
+   "brand": "MeShop Atelier",
+   "category": {
+    "_id": "6b2a9238d921fc6d2a128ede",
+    "name": "Vêtements",
+    "slug": "vetements"
+   },
+   "price": 139,
+   "stockSKU": 14,
+   "variants": [
+    {
+     "sku": "TL-CML-S",
+     "name": "Taille S",
+     "options": {
+      "taille": "S"
+     },
+     "stock": 2,
+     "_id": "6b2a923ad921fc6d2a128ef7"
+    },
+    {
+     "sku": "TL-CML-M",
+     "name": "Taille M",
+     "options": {
+      "taille": "M"
+     },
+     "stock": 6,
+     "_id": "6b2a923ad921fc6d2a128ef8"
+    },
+    {
+     "sku": "TL-CML-L",
+     "name": "Taille L",
+     "options": {
+      "taille": "L"
+     },
+     "stock": 4,
+     "_id": "6b2a923ad921fc6d2a128ef9"
+    },
+    {
+     "sku": "TL-CML-XL",
+     "name": "Taille XL",
+     "options": {
+      "taille": "XL"
+     },
+     "stock": 2,
+     "_id": "6b2a923ad921fc6d2a128efa"
+    }
+   ],
+   "images": [
+    "/uploads/seed/tailleur-camel.webp"
+   ],
+   "attributes": [
+    {
+     "name": "Matière",
+     "value": "Crêpe stretch"
+    },
+    {
+     "name": "Inclus",
+     "value": "Veste + pantalon"
+    }
+   ],
+   "sold": 6,
+   "isFeatured": true,
+   "isActive": true,
+   "createdAt": "2026-12-22T15:07:38.842Z",
+   "effectivePrice": 139,
+   "stockStatus": "in_stock"
+  },
+  {
+   "ratings": {
+    "average": 4.3,
+    "count": 3
+   },
+   "_id": "6b2a923ad921fc6d2a128ef1",
+   "title": "Blouse Cache-Cœur Crème",
+   "slug": "blouse-cache-coeur-creme",
+   "description": "Blouse cache-cœur satinée, manches longues élastiquées et lien à nouer à la taille. Se porte aussi bien avec un jean qu’un pantalon tailleur.",
+   "brand": "Maison Lune",
+   "category": {
+    "_id": "6b2a9238d921fc6d2a128ede",
+    "name": "Vêtements",
+    "slug": "vetements"
+   },
+   "price": 49.9,
+   "stockSKU": 41,
+   "variants": [
+    {
+     "sku": "BL-CRM-S",
+     "name": "Taille S",
+     "options": {
+      "taille": "S"
+     },
+     "stock": 10,
+     "_id": "6b2a923ad921fc6d2a128ef2"
+    },
+    {
+     "sku": "BL-CRM-M",
+     "name": "Taille M",
+     "options": {
+      "taille": "M"
+     },
+     "stock": 15,
+     "_id": "6b2a923ad921fc6d2a128ef3"
+    },
+    {
+     "sku": "BL-CRM-L",
+     "name": "Taille L",
+     "options": {
+      "taille": "L"
+     },
+     "stock": 10,
+     "_id": "6b2a923ad921fc6d2a128ef4"
+    },
+    {
+     "sku": "BL-CRM-XL",
+     "name": "Taille XL",
+     "options": {
+      "taille": "XL"
+     },
+     "stock": 6,
+     "_id": "6b2a923ad921fc6d2a128ef5"
+    }
+   ],
+   "images": [
+    "/uploads/seed/blouse-creme.webp"
+   ],
+   "attributes": [
+    {
+     "name": "Matière",
+     "value": "Satin de viscose"
+    }
+   ],
+   "sold": 10,
+   "isFeatured": false,
+   "isActive": true,
+   "createdAt": "2026-12-22T15:07:38.836Z",
+   "effectivePrice": 49.9,
+   "stockStatus": "in_stock"
+  },
+  {
+   "ratings": {
+    "average": 4.5,
+    "count": 2
+   },
+   "_id": "6b2a923ad921fc6d2a128eec",
+   "title": "Robe Satin Vert Forêt",
+   "slug": "robe-satin-vert-foret",
+   "description": "Robe portefeuille en satin fluide, encolure en V torsadée et ceinture à nouer. Un tombé lumineux pour vos soirées.",
+   "brand": "Maison Lune",
+   "category": {
+    "_id": "6b2a9238d921fc6d2a128ede",
+    "name": "Vêtements",
+    "slug": "vetements"
+   },
+   "price": 99,
+   "discountPrice": 79,
+   "stockSKU": 14,
+   "variants": [
+    {
+     "sku": "RB-SAT-S",
+     "name": "Taille S",
+     "options": {
+      "taille": "S"
+     },
+     "stock": 3,
+     "_id": "6b2a923ad921fc6d2a128eed"
+    },
+    {
+     "sku": "RB-SAT-M",
+     "name": "Taille M",
+     "options": {
+      "taille": "M"
+     },
+     "stock": 5,
+     "_id": "6b2a923ad921fc6d2a128eee"
+    },
+    {
+     "sku": "RB-SAT-L",
+     "name": "Taille L",
+     "options": {
+      "taille": "L"
+     },
+     "stock": 5,
+     "_id": "6b2a923ad921fc6d2a128eef"
+    },
+    {
+     "sku": "RB-SAT-XL",
+     "name": "Taille XL",
+     "options": {
+      "taille": "XL"
+     },
+     "stock": 1,
+     "_id": "6b2a923ad921fc6d2a128ef0"
+    }
+   ],
+   "images": [
+    "/uploads/seed/robe-satin-vert.webp"
+   ],
+   "attributes": [
+    {
+     "name": "Matière",
+     "value": "Satin"
+    },
+    {
+     "name": "Manches",
+     "value": "3/4 bouffantes"
+    }
+   ],
+   "sold": 11,
+   "isFeatured": false,
+   "isActive": true,
+   "createdAt": "2026-12-22T15:07:38.830Z",
+   "effectivePrice": 79,
+   "stockStatus": "in_stock"
+  },
+  {
+   "ratings": {
+    "average": 4.6,
+    "count": 5
+   },
+   "_id": "6b2a923ad921fc6d2a128ee7",
+   "title": "Robe Émeraude Nœud",
+   "slug": "robe-emeraude-noeud",
+   "description": "Robe midi vert émeraude à décolleté cœur, manches bouffantes et nœud sculptural. Parfaite pour les beaux jours et les cérémonies.",
+   "brand": "MeShop Atelier",
+   "category": {
+    "_id": "6b2a9238d921fc6d2a128ede",
+    "name": "Vêtements",
+    "slug": "vetements"
+   },
+   "price": 74.9,
+   "stockSKU": 22,
+   "variants": [
+    {
+     "sku": "RB-EME-S",
+     "name": "Taille S",
+     "options": {
+      "taille": "S"
+     },
+     "stock": 4,
+     "_id": "6b2a923ad921fc6d2a128ee8"
+    },
+    {
+     "sku": "RB-EME-M",
+     "name": "Taille M",
+     "options": {
+      "taille": "M"
+     },
+     "stock": 9,
+     "_id": "6b2a923ad921fc6d2a128ee9"
+    },
+    {
+     "sku": "RB-EME-L",
+     "name": "Taille L",
+     "options": {
+      "taille": "L"
+     },
+     "stock": 7,
+     "_id": "6b2a923ad921fc6d2a128eea"
+    },
+    {
+     "sku": "RB-EME-XL",
+     "name": "Taille XL",
+     "options": {
+      "taille": "XL"
+     },
+     "stock": 2,
+     "_id": "6b2a923ad921fc6d2a128eeb"
+    }
+   ],
+   "images": [
+    "/uploads/seed/robe-emeraude.webp"
+   ],
+   "attributes": [
+    {
+     "name": "Matière",
+     "value": "Crêpe fluide"
+    },
+    {
+     "name": "Longueur",
+     "value": "Midi"
+    }
+   ],
+   "sold": 13,
+   "isFeatured": true,
+   "isActive": true,
+   "createdAt": "2026-12-22T15:07:38.765Z",
+   "effectivePrice": 74.9,
+   "stockStatus": "in_stock"
+  },
+  {
+   "ratings": {
+    "average": 0,
+    "count": 0
+   },
+   "_id": "6b2a923ad921fc6d2a128ee2",
+   "title": "Blazer Ivoire Élégance",
+   "slug": "blazer-ivoire-elegance",
+   "description": "Blazer coupe droite à un bouton, revers crantés et poches à rabat. Une pièce intemporelle qui sublime chaque tenue, du bureau au dîner.",
+   "brand": "MeShop Atelier",
+   "category": {
+    "_id": "6b2a9238d921fc6d2a128ede",
+    "name": "Vêtements",
+    "slug": "vetements"
+   },
+   "price": 89.9,
+   "discountPrice": 69.9,
+   "stockSKU": 29,
+   "variants": [
+    {
+     "sku": "BLZ-IVO-S",
+     "name": "Taille S",
+     "options": {
+      "taille": "S"
+     },
+     "stock": 6,
+     "_id": "6b2a923ad921fc6d2a128ee3"
+    },
+    {
+     "sku": "BLZ-IVO-M",
+     "name": "Taille M",
+     "options": {
+      "taille": "M"
+     },
+     "stock": 12,
+     "_id": "6b2a923ad921fc6d2a128ee4"
+    },
+    {
+     "sku": "BLZ-IVO-L",
+     "name": "Taille L",
+     "options": {
+      "taille": "L"
+     },
+     "stock": 8,
+     "_id": "6b2a923ad921fc6d2a128ee5"
+    },
+    {
+     "sku": "BLZ-IVO-XL",
+     "name": "Taille XL",
+     "options": {
+      "taille": "XL"
+     },
+     "stock": 3,
+     "_id": "6b2a923ad921fc6d2a128ee6"
+    }
+   ],
+   "images": [
+    "/uploads/seed/blazer-ivoire.webp"
+   ],
+   "attributes": [
+    {
+     "name": "Matière",
+     "value": "Polyester recyclé & viscose"
+    },
+    {
+     "name": "Coupe",
+     "value": "Droite"
+    },
+    {
+     "name": "Entretien",
+     "value": "Lavage à 30°C"
+    }
+   ],
+   "sold": 5,
+   "isFeatured": true,
+   "isActive": true,
+   "createdAt": "2026-12-22T15:07:38.072Z",
+   "effectivePrice": 69.9,
+   "stockStatus": "in_stock"
+  }
+ ],
+ "reviews": {
+  "6b2a923ad921fc6d2a128f12": {
+   "distribution": [
+    {
+     "stars": 5,
+     "count": 2
+    },
+    {
+     "stars": 4,
+     "count": 2
+    },
+    {
+     "stars": 3,
+     "count": 1
+    },
+    {
+     "stars": 2,
+     "count": 0
+    },
+    {
+     "stars": 1,
+     "count": 0
+    }
+   ],
+   "reviews": [
+    {
+     "_id": "6b2a9242d921fc6d2a128fa5",
+     "name": "Client Démo",
+     "rating": 5,
+     "comment": "Qualité au top et livraison rapide. Je recommande MeShop les yeux fermés.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.921Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f9f",
+     "name": "Emma Petit",
+     "rating": 4,
+     "comment": "Très satisfaite, livraison en 3 jours.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.912Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f99",
+     "name": "Julie Moreau",
+     "rating": 3,
+     "comment": "Correct mais la couleur est légèrement différente de la photo.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.904Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f84",
+     "name": "Chloé Laurent",
+     "rating": 5,
+     "comment": "Qualité au top et livraison rapide. Je recommande MeShop les yeux fermés.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.876Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f82",
+     "name": "Aïcha Diallo",
+     "rating": 4,
+     "comment": "Belle qualité, j’aurais aimé plus de couleurs.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.873Z"
+    }
+   ]
+  },
+  "6b2a923ad921fc6d2a128f11": {
+   "distribution": [
+    {
+     "stars": 5,
+     "count": 3
+    },
+    {
+     "stars": 4,
+     "count": 1
+    },
+    {
+     "stars": 3,
+     "count": 0
+    },
+    {
+     "stars": 2,
+     "count": 0
+    },
+    {
+     "stars": 1,
+     "count": 0
+    }
+   ],
+   "reviews": [
+    {
+     "_id": "6b2a9242d921fc6d2a128fa4",
+     "name": "Emma Petit",
+     "rating": 5,
+     "comment": "Qualité au top et livraison rapide. Je recommande MeShop les yeux fermés.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.919Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f91",
+     "name": "Nadia Haddad",
+     "rating": 5,
+     "comment": "Qualité au top et livraison rapide. Je recommande MeShop les yeux fermés.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.893Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f86",
+     "name": "Aïcha Diallo",
+     "rating": 4,
+     "comment": "Très joli produit, taille un peu grand.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.878Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f7d",
+     "name": "Grace Mensah",
+     "rating": 5,
+     "comment": "Parfait, conforme à la description. Emballage soigné.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.866Z"
+    }
+   ]
+  },
+  "6b2a923ad921fc6d2a128f0d": {
+   "distribution": [
+    {
+     "stars": 5,
+     "count": 1
+    },
+    {
+     "stars": 4,
+     "count": 0
+    },
+    {
+     "stars": 3,
+     "count": 1
+    },
+    {
+     "stars": 2,
+     "count": 0
+    },
+    {
+     "stars": 1,
+     "count": 0
+    }
+   ],
+   "reviews": [
+    {
+     "_id": "6b2a9242d921fc6d2a128f8c",
+     "name": "Fatou Ndiaye",
+     "rating": 5,
+     "comment": "Coup de cœur absolu, je l’ai déjà portée trois fois.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.886Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f85",
+     "name": "Chloé Laurent",
+     "rating": 3,
+     "comment": "Correct mais la couleur est légèrement différente de la photo.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.877Z"
+    }
+   ]
+  },
+  "6b2a923ad921fc6d2a128f0c": {
+   "distribution": [
+    {
+     "stars": 5,
+     "count": 1
+    },
+    {
+     "stars": 4,
+     "count": 1
+    },
+    {
+     "stars": 3,
+     "count": 0
+    },
+    {
+     "stars": 2,
+     "count": 0
+    },
+    {
+     "stars": 1,
+     "count": 0
+    }
+   ],
+   "reviews": [
+    {
+     "_id": "6b2a9242d921fc6d2a128fa6",
+     "name": "Mariam Traoré",
+     "rating": 4,
+     "comment": "Très satisfaite, livraison en 3 jours.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.922Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f92",
+     "name": "Inès Benali",
+     "rating": 5,
+     "comment": "Magnifique, encore plus beau en vrai !",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.894Z"
+    }
+   ]
+  },
+  "6b2a923ad921fc6d2a128f0b": {
+   "distribution": [
+    {
+     "stars": 5,
+     "count": 2
+    },
+    {
+     "stars": 4,
+     "count": 0
+    },
+    {
+     "stars": 3,
+     "count": 1
+    },
+    {
+     "stars": 2,
+     "count": 0
+    },
+    {
+     "stars": 1,
+     "count": 0
+    }
+   ],
+   "reviews": [
+    {
+     "_id": "6b2a9242d921fc6d2a128f9d",
+     "name": "Nadia Haddad",
+     "rating": 3,
+     "comment": "Correct mais la couleur est légèrement différente de la photo.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.910Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f9c",
+     "name": "Julie Moreau",
+     "rating": 5,
+     "comment": "Magnifique, encore plus beau en vrai !",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.909Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f9b",
+     "name": "Grace Mensah",
+     "rating": 5,
+     "comment": "Coup de cœur absolu, je l’ai déjà portée trois fois.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.907Z"
+    }
+   ]
+  },
+  "6b2a923ad921fc6d2a128f0a": {
+   "distribution": [
+    {
+     "stars": 5,
+     "count": 3
+    },
+    {
+     "stars": 4,
+     "count": 0
+    },
+    {
+     "stars": 3,
+     "count": 1
+    },
+    {
+     "stars": 2,
+     "count": 0
+    },
+    {
+     "stars": 1,
+     "count": 0
+    }
+   ],
+   "reviews": [
+    {
+     "_id": "6b2a9242d921fc6d2a128fa0",
+     "name": "Emma Petit",
+     "rating": 5,
+     "comment": "Coup de cœur absolu, je l’ai déjà portée trois fois.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.914Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f9e",
+     "name": "Nadia Haddad",
+     "rating": 5,
+     "comment": "Qualité au top et livraison rapide. Je recommande MeShop les yeux fermés.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.911Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f94",
+     "name": "Sophie Martin",
+     "rating": 3,
+     "comment": "Correct mais la couleur est légèrement différente de la photo.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.897Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f8a",
+     "name": "Julie Moreau",
+     "rating": 5,
+     "comment": "Coup de cœur absolu, je l’ai déjà portée trois fois.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.883Z"
+    }
+   ]
+  },
+  "6b2a923ad921fc6d2a128f09": {
+   "distribution": [
+    {
+     "stars": 5,
+     "count": 2
+    },
+    {
+     "stars": 4,
+     "count": 1
+    },
+    {
+     "stars": 3,
+     "count": 2
+    },
+    {
+     "stars": 2,
+     "count": 0
+    },
+    {
+     "stars": 1,
+     "count": 0
+    }
+   ],
+   "reviews": [
+    {
+     "_id": "6b2a9242d921fc6d2a128fa2",
+     "name": "Chloé Laurent",
+     "rating": 5,
+     "comment": "Magnifique, encore plus beau en vrai !",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.917Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f8b",
+     "name": "Julie Moreau",
+     "rating": 3,
+     "comment": "Correct mais la couleur est légèrement différente de la photo.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.885Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f89",
+     "name": "Emma Petit",
+     "rating": 5,
+     "comment": "Magnifique, encore plus beau en vrai !",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.882Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f88",
+     "name": "Aïcha Diallo",
+     "rating": 4,
+     "comment": "Belle qualité, j’aurais aimé plus de couleurs.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.881Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f81",
+     "name": "Grace Mensah",
+     "rating": 3,
+     "comment": "Correct mais la couleur est légèrement différente de la photo.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.871Z"
+    }
+   ]
+  },
+  "6b2a923ad921fc6d2a128f05": {
+   "distribution": [
+    {
+     "stars": 5,
+     "count": 1
+    },
+    {
+     "stars": 4,
+     "count": 2
+    },
+    {
+     "stars": 3,
+     "count": 0
+    },
+    {
+     "stars": 2,
+     "count": 0
+    },
+    {
+     "stars": 1,
+     "count": 0
+    }
+   ],
+   "reviews": [
+    {
+     "_id": "6b2a9242d921fc6d2a128f9a",
+     "name": "Nadia Haddad",
+     "rating": 5,
+     "comment": "Coup de cœur absolu, je l’ai déjà portée trois fois.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.906Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f93",
+     "name": "Inès Benali",
+     "rating": 4,
+     "comment": "Très joli produit, taille un peu grand.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.896Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f87",
+     "name": "Aïcha Diallo",
+     "rating": 4,
+     "comment": "Belle qualité, j’aurais aimé plus de couleurs.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.880Z"
+    }
+   ]
+  },
+  "6b2a923ad921fc6d2a128f01": {
+   "distribution": [
+    {
+     "stars": 5,
+     "count": 0
+    },
+    {
+     "stars": 4,
+     "count": 0
+    },
+    {
+     "stars": 3,
+     "count": 1
+    },
+    {
+     "stars": 2,
+     "count": 0
+    },
+    {
+     "stars": 1,
+     "count": 0
+    }
+   ],
+   "reviews": [
+    {
+     "_id": "6b2a9242d921fc6d2a128f98",
+     "name": "Julie Moreau",
+     "rating": 3,
+     "comment": "Correct mais la couleur est légèrement différente de la photo.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.903Z"
+    }
+   ]
+  },
+  "6b2a923ad921fc6d2a128f00": {
+   "distribution": [
+    {
+     "stars": 5,
+     "count": 0
+    },
+    {
+     "stars": 4,
+     "count": 0
+    },
+    {
+     "stars": 3,
+     "count": 0
+    },
+    {
+     "stars": 2,
+     "count": 0
+    },
+    {
+     "stars": 1,
+     "count": 0
+    }
+   ],
+   "reviews": []
+  },
+  "6b2a923ad921fc6d2a128efb": {
+   "distribution": [
+    {
+     "stars": 5,
+     "count": 2
+    },
+    {
+     "stars": 4,
+     "count": 1
+    },
+    {
+     "stars": 3,
+     "count": 0
+    },
+    {
+     "stars": 2,
+     "count": 0
+    },
+    {
+     "stars": 1,
+     "count": 0
+    }
+   ],
+   "reviews": [
+    {
+     "_id": "6b2a9242d921fc6d2a128f96",
+     "name": "Léa Dubois",
+     "rating": 4,
+     "comment": "Belle qualité, j’aurais aimé plus de couleurs.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.899Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f8d",
+     "name": "Camille Bernard",
+     "rating": 5,
+     "comment": "Qualité au top et livraison rapide. Je recommande MeShop les yeux fermés.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.887Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f7f",
+     "name": "Julie Moreau",
+     "rating": 5,
+     "comment": "Qualité au top et livraison rapide. Je recommande MeShop les yeux fermés.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.869Z"
+    }
+   ]
+  },
+  "6b2a923ad921fc6d2a128ef6": {
+   "distribution": [
+    {
+     "stars": 5,
+     "count": 1
+    },
+    {
+     "stars": 4,
+     "count": 0
+    },
+    {
+     "stars": 3,
+     "count": 0
+    },
+    {
+     "stars": 2,
+     "count": 0
+    },
+    {
+     "stars": 1,
+     "count": 0
+    }
+   ],
+   "reviews": [
+    {
+     "_id": "6b2a9242d921fc6d2a128f7e",
+     "name": "Nadia Haddad",
+     "rating": 5,
+     "comment": "Coup de cœur absolu, je l’ai déjà portée trois fois.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.867Z"
+    }
+   ]
+  },
+  "6b2a923ad921fc6d2a128ef1": {
+   "distribution": [
+    {
+     "stars": 5,
+     "count": 1
+    },
+    {
+     "stars": 4,
+     "count": 2
+    },
+    {
+     "stars": 3,
+     "count": 0
+    },
+    {
+     "stars": 2,
+     "count": 0
+    },
+    {
+     "stars": 1,
+     "count": 0
+    }
+   ],
+   "reviews": [
+    {
+     "_id": "6b2a9242d921fc6d2a128f97",
+     "name": "Julie Moreau",
+     "rating": 4,
+     "comment": "Belle qualité, j’aurais aimé plus de couleurs.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.901Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f95",
+     "name": "Sophie Martin",
+     "rating": 5,
+     "comment": "Coup de cœur absolu, je l’ai déjà portée trois fois.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.898Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f8e",
+     "name": "Camille Bernard",
+     "rating": 4,
+     "comment": "Très satisfaite, livraison en 3 jours.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.889Z"
+    }
+   ]
+  },
+  "6b2a923ad921fc6d2a128eec": {
+   "distribution": [
+    {
+     "stars": 5,
+     "count": 1
+    },
+    {
+     "stars": 4,
+     "count": 1
+    },
+    {
+     "stars": 3,
+     "count": 0
+    },
+    {
+     "stars": 2,
+     "count": 0
+    },
+    {
+     "stars": 1,
+     "count": 0
+    }
+   ],
+   "reviews": [
+    {
+     "_id": "6b2a9242d921fc6d2a128f90",
+     "name": "Grace Mensah",
+     "rating": 4,
+     "comment": "Belle qualité, j’aurais aimé plus de couleurs.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.892Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f83",
+     "name": "Aïcha Diallo",
+     "rating": 5,
+     "comment": "Coup de cœur absolu, je l’ai déjà portée trois fois.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.874Z"
+    }
+   ]
+  },
+  "6b2a923ad921fc6d2a128ee7": {
+   "distribution": [
+    {
+     "stars": 5,
+     "count": 4
+    },
+    {
+     "stars": 4,
+     "count": 0
+    },
+    {
+     "stars": 3,
+     "count": 1
+    },
+    {
+     "stars": 2,
+     "count": 0
+    },
+    {
+     "stars": 1,
+     "count": 0
+    }
+   ],
+   "reviews": [
+    {
+     "_id": "6b2a9242d921fc6d2a128fa7",
+     "name": "Mariam Traoré",
+     "rating": 5,
+     "comment": "Qualité au top et livraison rapide. Je recommande MeShop les yeux fermés.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.923Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128fa3",
+     "name": "Emma Petit",
+     "rating": 5,
+     "comment": "Qualité au top et livraison rapide. Je recommande MeShop les yeux fermés.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.918Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128fa1",
+     "name": "Nadia Haddad",
+     "rating": 3,
+     "comment": "Correct mais la couleur est légèrement différente de la photo.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.916Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f8f",
+     "name": "Fatou Ndiaye",
+     "rating": 5,
+     "comment": "Coup de cœur absolu, je l’ai déjà portée trois fois.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.890Z"
+    },
+    {
+     "_id": "6b2a9242d921fc6d2a128f80",
+     "name": "Julie Moreau",
+     "rating": 5,
+     "comment": "Parfait, conforme à la description. Emballage soigné.",
+     "verified": true,
+     "createdAt": "2026-12-22T15:07:46.870Z"
+    }
+   ]
+  },
+  "6b2a923ad921fc6d2a128ee2": {
+   "distribution": [
+    {
+     "stars": 5,
+     "count": 0
+    },
+    {
+     "stars": 4,
+     "count": 0
+    },
+    {
+     "stars": 3,
+     "count": 0
+    },
+    {
+     "stars": 2,
+     "count": 0
+    },
+    {
+     "stars": 1,
+     "count": 0
+    }
+   ],
+   "reviews": []
+  }
+ },
+ "testimonials": [
+  {
+   "_id": "6b2a9242d921fc6d2a128fa7",
+   "product": {
+    "_id": "6b2a923ad921fc6d2a128ee7",
+    "title": "Robe Émeraude Nœud",
+    "slug": "robe-emeraude-noeud",
+    "images": [
+     "/uploads/seed/robe-emeraude.webp"
+    ]
+   },
+   "name": "Mariam Traoré",
+   "rating": 5,
+   "comment": "Qualité au top et livraison rapide. Je recommande MeShop les yeux fermés.",
+   "verified": true,
+   "createdAt": "2026-12-22T15:07:46.923Z"
+  },
+  {
+   "_id": "6b2a9242d921fc6d2a128fa6",
+   "product": {
+    "_id": "6b2a923ad921fc6d2a128f0c",
+    "title": "Pendentif Améthyste Doré",
+    "slug": "pendentif-amethyste-dore",
+    "images": [
+     "/uploads/seed/pendentif.webp"
+    ]
+   },
+   "name": "Mariam Traoré",
+   "rating": 4,
+   "comment": "Très satisfaite, livraison en 3 jours.",
+   "verified": true,
+   "createdAt": "2026-12-22T15:07:46.922Z"
+  },
+  {
+   "_id": "6b2a9242d921fc6d2a128fa5",
+   "product": {
+    "_id": "6b2a923ad921fc6d2a128f12",
+    "title": "Tote Bag MeShop Violet",
+    "slug": "tote-bag-meshop-violet",
+    "images": [
+     "/uploads/seed/sac-meshop.webp"
+    ]
+   },
+   "name": "Client Démo",
+   "rating": 5,
+   "comment": "Qualité au top et livraison rapide. Je recommande MeShop les yeux fermés.",
+   "verified": true,
+   "createdAt": "2026-12-22T15:07:46.921Z"
+  },
+  {
+   "_id": "6b2a9242d921fc6d2a128fa4",
+   "product": {
+    "_id": "6b2a923ad921fc6d2a128f11",
+    "title": "Montre Dorée Classique",
+    "slug": "montre-doree-classique",
+    "images": [
+     "/uploads/seed/montre.webp"
+    ]
+   },
+   "name": "Emma Petit",
+   "rating": 5,
+   "comment": "Qualité au top et livraison rapide. Je recommande MeShop les yeux fermés.",
+   "verified": true,
+   "createdAt": "2026-12-22T15:07:46.919Z"
+  },
+  {
+   "_id": "6b2a9242d921fc6d2a128fa3",
+   "product": {
+    "_id": "6b2a923ad921fc6d2a128ee7",
+    "title": "Robe Émeraude Nœud",
+    "slug": "robe-emeraude-noeud",
+    "images": [
+     "/uploads/seed/robe-emeraude.webp"
+    ]
+   },
+   "name": "Emma Petit",
+   "rating": 5,
+   "comment": "Qualité au top et livraison rapide. Je recommande MeShop les yeux fermés.",
+   "verified": true,
+   "createdAt": "2026-12-22T15:07:46.918Z"
+  },
+  {
+   "_id": "6b2a9242d921fc6d2a128fa2",
+   "product": {
+    "_id": "6b2a923ad921fc6d2a128f09",
+    "title": "Poudre Perles Bonne Mine",
+    "slug": "poudre-perles-bonne-mine",
+    "images": [
+     "/uploads/seed/poudre-perles.webp"
+    ]
+   },
+   "name": "Chloé Laurent",
+   "rating": 5,
+   "comment": "Magnifique, encore plus beau en vrai !",
+   "verified": true,
+   "createdAt": "2026-12-22T15:07:46.917Z"
+  },
+  {
+   "_id": "6b2a9242d921fc6d2a128fa0",
+   "product": {
+    "_id": "6b2a923ad921fc6d2a128f0a",
+    "title": "Coffret Maquillage Essentiel",
+    "slug": "coffret-maquillage-essentiel",
+    "images": [
+     "/uploads/seed/coffret-maquillage.webp",
+     "/uploads/seed/rouge-a-levres.webp",
+     "/uploads/seed/vernis.webp",
+     "/uploads/seed/poudre-perles.webp"
+    ]
+   },
+   "name": "Emma Petit",
+   "rating": 5,
+   "comment": "Coup de cœur absolu, je l’ai déjà portée trois fois.",
+   "verified": true,
+   "createdAt": "2026-12-22T15:07:46.914Z"
+  },
+  {
+   "_id": "6b2a9242d921fc6d2a128f9f",
+   "product": {
+    "_id": "6b2a923ad921fc6d2a128f12",
+    "title": "Tote Bag MeShop Violet",
+    "slug": "tote-bag-meshop-violet",
+    "images": [
+     "/uploads/seed/sac-meshop.webp"
+    ]
+   },
+   "name": "Emma Petit",
+   "rating": 4,
+   "comment": "Très satisfaite, livraison en 3 jours.",
+   "verified": true,
+   "createdAt": "2026-12-22T15:07:46.912Z"
+  }
+ ],
+ "priceRange": {
+  "min": 9,
+  "max": 149
+ }
+}

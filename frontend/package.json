@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "dev:vitrine": "vite --mode vitrine --port 5174",
+    "build:vitrine": "vite build --mode vitrine",
     "preview": "vite preview"
   },
   "dependencies": {

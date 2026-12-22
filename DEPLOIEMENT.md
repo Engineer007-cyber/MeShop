@@ -1,5 +1,19 @@
 # Mettre MeShop en ligne
 
+## Version vitrine : Vercel seul (réglage actuel)
+
+Pour montrer l'interface sans API ni base de données. Le site contient les produits de démo (`frontend/src/demo`) :
+accueil, boutique, recherche, fiches produits et panier fonctionnent. Connexion, inscription, commande et administration sont coupées.
+
+1. Envoyez le code sur GitHub (`git add .`, `git commit`, `git push origin main`).
+2. Sur https://vercel.com, connectez-vous avec GitHub, puis **Add New > Project** et choisissez le dépôt MeShop.
+3. Ne changez aucun réglage (**Root Directory** reste à la racine) et cliquez sur **Deploy**.
+4. Envoyez à vos amis l'adresse principale du site.
+
+Pour la voir sur votre PC : `npm --prefix frontend run dev:vitrine`, puis http://localhost:5174.
+
+# Version complète : Vercel + Render + Atlas
+
 Vos visiteurs ouvrent le site sur **Vercel**. Vercel transmet les appels `/api` et `/uploads` à l'API sur **Render**, qui lit les données dans **MongoDB Atlas**.
 
 Suivez les étapes dans l'ordre. Les noms des boutons peuvent changer un peu selon les versions des sites.
@@ -46,7 +60,13 @@ La base doit être **vide** : elle se remplit seule avec les données de démo a
 
 ## 4. Vercel (site)
 
-1. Dans `vercel.json`, remplacez **les deux** `REMPLACER-PAR-VOTRE-API.onrender.com` par votre adresse Render exacte.
+1. Dans `vercel.json`, quittez la version vitrine : remplacez `build:vitrine` par `build`, puis ajoutez ces deux lignes au début de `rewrites`, avec votre adresse Render exacte :
+
+```json
+{ "source": "/api/:path*", "destination": "https://VOTRE-ADRESSE.onrender.com/api/:path*" },
+{ "source": "/uploads/:path*", "destination": "https://VOTRE-ADRESSE.onrender.com/uploads/:path*" },
+```
+
    Vérifiez-la bien : les connexions de vos clients passent par cette adresse.
 2. Envoyez le changement :
 
