@@ -1,0 +1,14 @@
+# Vercel ne construit que le site (frontend + logos). Le reste ne doit pas etre envoye :
+# l'API, la base de donnees locale, les factures et les secrets restent sur ce PC.
+node_modules
+dist
+.vscode
+*.log
+.env
+.env.local
+.env.*.local
+/backend
+/src/*
+!/src/image
+/src/image/*
+!/src/image/*.webp
