@@ -16,7 +16,7 @@ import apiRoutes from './routes/index.js';
 
 export function createApp() {
   const app = express();
-  app.set('trust proxy', 1); // behind a load balancer / reverse proxy (NFR-3.2)
+  app.set('trust proxy', env.trustProxy); // behind a load balancer / reverse proxy (NFR-3.2)
   app.disable('x-powered-by');
 
   // NFR-2.2: security headers incl. a CSP compatible with Stripe/Razorpay/Google sign-in.
@@ -64,6 +64,11 @@ export function createApp() {
   );
 
   app.use('/uploads', express.static(env.paths.uploads, { maxAge: '30d', immutable: true }));
+  // Personal data (cart, orders, account) must never be stored by a CDN placed in front of the API.
+  app.use('/api', (_req, res, next) => {
+    res.set('Cache-Control', 'private, no-cache');
+    next();
+  });
   app.use('/api', apiRoutes);
   app.use('/api', notFound);
 

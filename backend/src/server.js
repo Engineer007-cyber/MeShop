@@ -1,7 +1,7 @@
 import { env } from './config/env.js';
 import { connectDB, disconnectDB } from './config/db.js';
 import { initCache } from './config/cache.js';
-import { Product } from './models/index.js';
+import { Category, Product, User } from './models/index.js';
 import { createApp } from './app.js';
 
 async function start() {
@@ -12,6 +12,17 @@ async function start() {
   if (!env.isProd && (await Product.estimatedDocumentCount()) === 0) {
     const { seed } = await import('./seed/seed.js');
     await seed();
+  }
+
+  // Hosted demo (SEED_DEMO=true): fills a completely empty database once, never touches existing data.
+  if (env.isProd && env.seedDemo) {
+    const counts = await Promise.all([Product, Category, User].map((M) => M.estimatedDocumentCount()));
+    if (counts.every((n) => n === 0)) {
+      const { seed } = await import('./seed/seed.js');
+      await seed();
+    } else if (!(await User.exists({ role: 'admin' }))) {
+      console.error('[seed] Données de démo incomplètes (aucun compte admin) : videz la base puis redémarrez.');
+    }
   }
 
   const app = createApp();

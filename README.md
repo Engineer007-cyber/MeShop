@@ -27,6 +27,8 @@ npm run dev                  # API sur :5000 + front sur http://localhost:5173
 | Administrateur | `admin@meshop.com` | `Admin123!` |
 | Client | `client@meshop.com` | `Client123!` |
 
+Ces identifiants ne valent qu'en développement. En production, le mot de passe administrateur vient de `SEED_ADMIN_PASSWORD` (12 caractères minimum), sans quoi les données de démo ne sont pas créées.
+
 Codes promo : `BIENVENUE10` (-10 %), `BIJOUX15` (-15 % dès 50 €), `MOINS5` (-5 € dès 30 €).
 
 En développement, sans clés Stripe/Razorpay, une **passerelle de paiement simulée** permet de tester tout le tunnel. Elle est toujours désactivée en production. Les emails (bienvenue, réinitialisation, statut de commande avec facture) sont affichés dans la console tant que SMTP n'est pas configuré.
@@ -65,11 +67,16 @@ stripe listen --forward-to localhost:5000/api/payments/webhook
 
 **Images** : avec les variables `CLOUDINARY_*`, les uploads sont envoyés sur Cloudinary ; sinon ils sont stockés dans `backend/storage/uploads`. Ils sont convertis en WebP dans les deux cas.
 
+## Mise en ligne (Vercel + Render + MongoDB Atlas)
+
+Voir le guide pas à pas : [DEPLOIEMENT.md](DEPLOIEMENT.md).
+
 ## Production (Docker)
 
 ```bash
 JWT_SECRET="une-longue-chaine-aleatoire-de-32-caracteres-min" docker compose up -d --build
-docker compose exec app node src/seed/seed.js   # optionnel : données de démo
+# optionnel : données de démo (EFFACE la base existante)
+docker compose exec -e SEED_ADMIN_PASSWORD="votre-mot-de-passe-admin" app node src/seed/seed.js
 ```
 
 L'application (API + SPA) est alors servie sur http://localhost:5000. En production, HTTPS (TLS 1.3, NFR-2.1) est assuré par le reverse proxy ou le load balancer placé devant le conteneur, et les sauvegardes quotidiennes (NFR-3.3) sont gérées au niveau de MongoDB (Atlas ou `mongodump` planifié).

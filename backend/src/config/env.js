@@ -22,13 +22,16 @@ export const env = {
   mongoUri: process.env.MONGO_URI || '',
   redisUrl: process.env.REDIS_URL || '',
 
-  clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
-  serverUrl: process.env.SERVER_URL || `http://localhost:${num(process.env.PORT, 5000)}`,
+  // No trailing slash: links in emails and payment redirects are built from it.
+  clientUrl: (process.env.CLIENT_URL || 'http://localhost:5173').trim().replace(/\/+$/, ''),
+  serverUrl: process.env.SERVER_URL || process.env.RENDER_EXTERNAL_URL || `http://localhost:${num(process.env.PORT, 5000)}`,
 
   jwtSecret: process.env.JWT_SECRET || 'dev-only-insecure-secret-change-me-please-0123456789',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   bcryptRounds: Math.max(10, num(process.env.BCRYPT_ROUNDS, 12)),
 
+  // Number of reverse proxies in front of the API, used to find the visitor's real IP.
+  trustProxy: num(process.env.TRUST_PROXY || undefined, 1),
   rateLimitMax: num(process.env.RATE_LIMIT_MAX, 100),
   rateLimitWindowMs: num(process.env.RATE_LIMIT_WINDOW_MS, 15 * 60 * 1000),
 
@@ -50,6 +53,11 @@ export const env = {
   },
   // Simulated payment gateway for local development when no real keys are configured.
   mockPayments: !isProd && process.env.MOCK_PAYMENTS !== 'false',
+
+  // Demo data: password of the admin account (required in production), and
+  // automatic seeding of an empty production database.
+  seedAdminPassword: process.env.SEED_ADMIN_PASSWORD || '',
+  seedDemo: process.env.SEED_DEMO === 'true',
 
   googleClientId: process.env.GOOGLE_CLIENT_ID || '',
 

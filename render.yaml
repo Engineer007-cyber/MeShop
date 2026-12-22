@@ -1,0 +1,36 @@
+# API MeShop sur Render (New > Blueprint). Guide : DEPLOIEMENT.md
+services:
+  - type: web
+    name: meshop-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    # Les photos de démo sont créées pendant le build : le disque de Render est remis à cet état à chaque redémarrage.
+    buildCommand: npm --prefix backend ci && npm --prefix backend run seed:images
+    startCommand: node backend/src/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: TRUST_PROXY
+        value: "3"
+      - key: RATE_LIMIT_MAX
+        value: "600"
+      - key: SEED_DEMO
+        value: "true"
+      # Valeurs demandées par Render à la création, jamais écrites dans le code :
+      - key: MONGO_URI
+        sync: false
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
