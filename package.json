@@ -1,0 +1,16 @@
+{
+  "name": "meshop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MeShop — single-store B2C e-commerce platform (MERN)",
+  "scripts": {
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "dev": "concurrently -n api,web -c magenta,cyan \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "seed": "npm --prefix backend run seed",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend start"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.6"
+  }
+}

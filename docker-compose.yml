@@ -1,0 +1,33 @@
+# Local production-like stack: MongoDB + Redis + MeShop (API + SPA) on http://localhost:5000
+services:
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    volumes: [mongo-data:/data/db]
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on: [mongo, redis]
+    ports: ["5000:5000"]
+    env_file: [backend/.env]
+    environment:
+      NODE_ENV: production
+      MONGO_URI: mongodb://mongo:27017/meshop
+      REDIS_URL: redis://redis:6379
+      CLIENT_URL: http://localhost:5000
+      SERVER_URL: http://localhost:5000
+      # Override with a real secret (>= 32 chars) in backend/.env or your secret manager
+      JWT_SECRET: ${JWT_SECRET:-please-change-this-production-secret-0123456789}
+    volumes:
+      - uploads:/app/backend/storage/uploads
+      - invoices:/app/backend/storage/invoices
+
+volumes:
+  mongo-data:
+  uploads:
+  invoices:

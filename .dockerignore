@@ -1,0 +1,8 @@
+**/node_modules
+**/dist
+**/.env
+**/*.log
+backend/storage/uploads/*
+backend/storage/invoices/*
+backend/storage/devdb
+.git
