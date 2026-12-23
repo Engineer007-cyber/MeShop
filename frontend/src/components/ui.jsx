@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import logoUrl from '@images/logo_meshop_transparent.webp';
 import menuLogoUrl from '@images/logo_meshop_menu.webp';
 import loadingLogoUrl from '@images/logo_chargement_meshop_transparent.webp';
+import { Reveal } from './motion';
 import { Link } from 'react-router-dom';
 import { useStore } from '../hooks';
 import { discountPercent, ORDER_STATUS, STOCK_STATUS } from '../utils/format';
@@ -241,5 +242,25 @@ export function Breadcrumbs({ items }) {
         </span>
       ))}
     </nav>
+  );
+}
+
+export function SectionHeader({ title, icon, subtitle, to, linkLabel = 'Tout voir' }) {
+  return (
+    <Reveal className="mb-6 flex items-end justify-between gap-4">
+      <div>
+        <h2 className="section-title flex items-center gap-2">
+          {title}
+          {icon && <i className={`fa-solid ${icon} text-primary-light`} aria-hidden />}
+        </h2>
+        <span className="mt-2 block h-1 w-14 rounded-full bg-gradient-to-r from-primary to-primary-light" aria-hidden />
+        {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
+      </div>
+      {to && (
+        <Link to={to} className="link shrink-0 text-sm">
+          {linkLabel} <i className="fa-solid fa-arrow-right text-xs" />
+        </Link>
+      )}
+    </Reveal>
   );
 }

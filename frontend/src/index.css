@@ -140,6 +140,9 @@
   /* Home page decor */
   .slanted { clip-path: polygon(0 3.5vw, 100% 0, 100% calc(100% - 3.5vw), 0 100%); }
   .glow { position: absolute; border-radius: 9999px; filter: blur(70px); pointer-events: none; animation: drift 16s ease-in-out infinite alternate; }
+  /* Endless product rows (see <ProductMarquee>): vertical swipes scroll the page, horizontal ones move the row */
+  .marquee-view { touch-action: pan-y pinch-zoom; -webkit-touch-callout: none; user-select: none; }
+  .marquee-view img { -webkit-user-drag: none; }
   .marquee { display: flex; width: max-content; animation: marquee 32s linear infinite; }
   .marquee-band:hover .marquee { animation-play-state: paused; }
   .arc { transform-origin: 100px 100px; animation: spin linear infinite; }

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useBannersQuery, useCategoriesQuery, useProductsQuery, useTestimonialsQuery } from '../app/api';
-import ProductCard, { ProductCardSkeleton } from '../components/ProductCard';
-import { Img, Stars } from '../components/ui';
+import { useBannersQuery, useCategoriesQuery, useTestimonialsQuery } from '../app/api';
+import ProductMarquee from '../components/ProductMarquee';
+import { Img, SectionHeader, Stars } from '../components/ui';
 import { Arcs, CountdownUnit, ObliqueReveal, Reveal, Skeleton, Snow } from '../components/motion';
 import { ChristmasPromo } from '../components/ChristmasPromo';
 import { useAuth, useCountdown, useDocumentTitle, useStore } from '../hooks';
@@ -131,26 +131,6 @@ function HeroCarousel() {
   );
 }
 
-function SectionHeader({ title, icon, subtitle, to, linkLabel = 'Tout voir' }) {
-  return (
-    <Reveal className="mb-6 flex items-end justify-between gap-4">
-      <div>
-        <h2 className="section-title flex items-center gap-2">
-          {title}
-          {icon && <i className={`fa-solid ${icon} text-primary-light`} aria-hidden />}
-        </h2>
-        <span className="mt-2 block h-1 w-14 rounded-full bg-gradient-to-r from-primary to-primary-light" aria-hidden />
-        {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
-      </div>
-      {to && (
-        <Link to={to} className="link shrink-0 text-sm">
-          {linkLabel} <i className="fa-solid fa-arrow-right text-xs" />
-        </Link>
-      )}
-    </Reveal>
-  );
-}
-
 function CategoryGrid() {
   const { data } = useCategoriesQuery();
   if (!data?.categories.length) return null;
@@ -174,126 +154,6 @@ function CategoryGrid() {
           </Reveal>
         ))}
       </div>
-    </section>
-  );
-}
-
-const MARQUEE_SPEED = 45; // px per second
-
-/**
- * Endless row of products that drifts on its own. `direction`: where the photos travel, right | left.
- * It is a real scroll area (swipe, arrows, keyboard); the list is repeated and the position jumps back
- * by exactly one list, which is invisible. Pauses while the visitor points at, touches or focuses it.
- */
-function ProductMarquee({ title, subtitle, params, to, direction = 'left' }) {
-  const { data, isLoading } = useProductsQuery(params);
-  const products = data?.products || [];
-  const count = products.length;
-  const track = useRef(null);
-  const paused = useRef(false);
-  const resumeAt = useRef(0);
-  // Enough repeats to fill a very wide screen beyond the first list.
-  const copies = count ? 1 + Math.ceil(9 / count) : 0;
-
-  /** Keeps the position inside [0, one list) and returns the list width. */
-  const wrap = (el) => {
-    const loop = el.children[1].offsetLeft - el.children[0].offsetLeft;
-    if (el.scrollLeft >= loop) el.scrollLeft -= loop;
-    return loop;
-  };
-
-  useEffect(() => {
-    const el = track.current;
-    if (!el || !count) return undefined;
-    // Repeated cards are for the eye and the mouse only: keyboard and screen readers get one list.
-    [...el.children].slice(1).forEach((copy) => copy.querySelectorAll('a, button').forEach((n) => n.setAttribute('tabindex', '-1')));
-    if (reducedMotion()) return undefined;
-
-    let frame;
-    let last = 0;
-    let position = el.scrollLeft;
-    const tick = (now) => {
-      const dt = Math.min(now - last, 500) / 1000;
-      last = now;
-      if (!paused.current && now > resumeAt.current) {
-        const loop = wrap(el);
-        // scrollLeft may be rounded by the browser: keep our own position unless the visitor moved the row.
-        if (Math.abs(el.scrollLeft - position) > 2) position = el.scrollLeft;
-        position += (direction === 'right' ? -1 : 1) * MARQUEE_SPEED * dt;
-        position = ((position % loop) + loop) % loop;
-        el.scrollLeft = position;
-      }
-      frame = requestAnimationFrame(tick);
-    };
-    const io = new IntersectionObserver(([entry]) => {
-      cancelAnimationFrame(frame);
-      if (!entry.isIntersecting) return;
-      last = performance.now();
-      frame = requestAnimationFrame(tick);
-    });
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      cancelAnimationFrame(frame);
-    };
-  }, [count, copies, direction]);
-
-  if (!isLoading && !count) return null;
-
-  const hold = (ms) => { resumeAt.current = performance.now() + ms; };
-  const step = (dir) => {
-    const el = track.current;
-    if (!el?.children[1]) return;
-    hold(1200);
-    const loop = wrap(el);
-    const distance = Math.min(el.clientWidth * 0.8, loop * 0.8);
-    if (dir < 0 && el.scrollLeft < distance) el.scrollLeft += loop;
-    el.scrollBy({ left: dir * distance, behavior: 'smooth' });
-  };
-  const item = 'w-44 shrink-0 sm:w-60 lg:w-72';
-
-  return (
-    <section className="mt-14">
-      <div className="container-page flex items-end justify-between gap-4">
-        <div className="flex-1">
-          <SectionHeader title={title} subtitle={subtitle} to={to} />
-        </div>
-        <div className="mb-6 hidden gap-2 sm:flex">
-          <button onClick={() => step(-1)} className="btn-outline h-10 w-10 !p-0" aria-label="Précédent">
-            <i className="fa-solid fa-chevron-left" />
-          </button>
-          <button onClick={() => step(1)} className="btn-outline h-10 w-10 !p-0" aria-label="Suivant">
-            <i className="fa-solid fa-chevron-right" />
-          </button>
-        </div>
-      </div>
-      <Reveal>
-        <div
-          ref={track}
-          className="no-scrollbar relative flex overflow-x-auto pb-6 pt-2"
-          onPointerEnter={(e) => { if (e.pointerType === 'mouse') paused.current = true; }}
-          onPointerLeave={() => { paused.current = false; }}
-          onTouchStart={() => { paused.current = true; }}
-          onTouchEnd={() => { paused.current = false; hold(2500); }}
-          onTouchCancel={() => { paused.current = false; hold(2500); }}
-          onFocus={(e) => { if (e.target.matches(':focus-visible')) paused.current = true; }}
-          onBlur={() => { paused.current = false; }}
-        >
-          {isLoading ? (
-            <div className="flex gap-4 px-4">
-              {Array.from({ length: 6 }).map((_, i) => <div key={i} className={item}><ProductCardSkeleton /></div>)}
-            </div>
-          ) : (
-            Array.from({ length: copies }).map((_, copy) => (
-              <div key={copy} className="flex shrink-0 gap-4 pr-4" aria-hidden={copy > 0}>
-                {products.map((p) => (
-                  <div key={p._id} className={item}><ProductCard product={p} className="h-full" /></div>
-                ))}
-              </div>
-            ))
-          )}
-        </div>
-      </Reveal>
     </section>
   );
 }

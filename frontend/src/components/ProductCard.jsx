@@ -45,7 +45,7 @@ export default function ProductCard({ product, className = '' }) {
         <button
           onClick={quickAdd}
           disabled={outOfStock}
-          className={`absolute inset-x-3 bottom-3 flex h-11 items-center justify-center gap-2 rounded-lg text-sm font-semibold text-white backdrop-blur transition duration-300 hover:bg-primary disabled:bg-muted/80 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 ${
+          className={`absolute inset-x-3 bottom-3 flex h-11 items-center justify-center gap-2 rounded-lg text-sm font-semibold text-white transition duration-300 hover:bg-primary disabled:bg-muted/80 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 ${
             state === 'added' ? 'bg-emerald-600 lg:translate-y-0 lg:opacity-100' : 'bg-obsidian/90 lg:translate-y-14 lg:opacity-0'
           }`}
           aria-label={`Ajouter ${product.title} au panier`}
