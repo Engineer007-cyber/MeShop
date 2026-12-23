@@ -270,3 +270,15 @@ export function LoadingButton({ loading = false, success = false, loadingText, s
     </button>
   );
 }
+
+export function CountdownUnit({ value, label }) {
+  return (
+    <div className="flex min-w-12 flex-col items-center rounded-lg bg-white/15 px-2 py-1.5 backdrop-blur">
+      {/* Keyed on the value: each digit change plays a short entrance animation. */}
+      <span key={value} className="text-lg font-bold tabular-nums animate-slide-up">
+        {String(value).padStart(2, '0')}
+      </span>
+      <span className="text-[10px] uppercase tracking-wide text-white/70">{label}</span>
+    </div>
+  );
+}

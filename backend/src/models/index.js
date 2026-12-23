@@ -62,6 +62,7 @@ const couponSchema = new Schema(
     type: { type: String, enum: ['percent', 'fixed'], default: 'percent' },
     value: { type: Number, required: true, min: 0 },
     minAmount: { type: Number, default: 0 },
+    startsAt: Date,
     expiresAt: Date,
     usageLimit: Number,
     usedCount: { type: Number, default: 0 },

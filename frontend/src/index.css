@@ -150,6 +150,17 @@
     85% { opacity: 0.5 }
     100% { transform: translate(var(--drift), 105vh) rotate(300deg); opacity: 0 }
   }
+  /* Christmas offer (see <ChristmasPromo>) */
+  .xmas { background: linear-gradient(110deg, #8f0f1d, #c8102e, #a50e22, #c8102e, #8f0f1d); background-size: 300% 100%; animation: xmas-sheen 12s linear infinite; }
+  .xmas-bulb { animation: xmas-blink 1.4s ease-in-out infinite; }
+  .xmas-flake { position: absolute; top: -20px; color: rgb(255 255 255 / 0.45); animation: xmas-fall linear infinite; }
+  .xmas-gift { transform-origin: 50% 100%; animation: xmas-swing 2.4s ease-in-out infinite; }
+  .xmas-value { display: inline-block; animation: xmas-beat 1.6s ease-in-out infinite; }
+  @keyframes xmas-sheen { to { background-position: -300% 0 } }
+  @keyframes xmas-blink { 0%, 100% { opacity: 1; box-shadow: 0 0 12px 2px currentColor } 50% { opacity: 0.35; box-shadow: none } }
+  @keyframes xmas-fall { to { transform: translateY(480px) rotate(240deg) } }
+  @keyframes xmas-swing { 0%, 60%, 100% { transform: rotate(0) } 10%, 30%, 50% { transform: rotate(-9deg) } 20%, 40% { transform: rotate(9deg) } }
+  @keyframes xmas-beat { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.09) } }
   @keyframes drift { from { transform: translate(0, 0) scale(1) } to { transform: translate(40px, -30px) scale(1.15) } }
   @keyframes marquee { to { transform: translateX(-50%) } }
 }
@@ -160,7 +171,7 @@
   .reveal { opacity: 1; transform: none; }
   .oblique { opacity: 1; transform: rotate(var(--tilt, 0deg)); transition-delay: 0s !important; }
   .marquee, .glow, .arc { animation: none !important; }
-  .snow { display: none; }
+  .snow, .xmas-flake { display: none; }
   .auth-switch *, .auth-stagger > * { transition-delay: 0s !important; animation-delay: 0s !important; }
 }
 

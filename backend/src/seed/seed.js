@@ -216,6 +216,8 @@ export async function seed({ reset = false } = {}) {
   await Coupon.insertMany([
     { code: 'BIENVENUE10', type: 'percent', value: 10 },
     { code: 'BIJOUX15', type: 'percent', value: 15, minAmount: 30000, expiresAt: days(30) },
+    // Same dates and value as frontend/src/components/ChristmasPromo.jsx
+    { code: 'NOEL20', type: 'percent', value: 20, startsAt: new Date('2026-12-25T00:00:00+01:00'), expiresAt: new Date('2027-01-01T00:00:00+01:00') },
     { code: 'MOINS3000', type: 'fixed', value: 3000, minAmount: 20000 },
   ]);
 

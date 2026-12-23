@@ -29,7 +29,7 @@ npm run dev                  # API sur :5000 + front sur http://localhost:5173
 
 Ces identifiants ne valent qu'en développement. En production, le mot de passe administrateur vient de `SEED_ADMIN_PASSWORD` (12 caractères minimum), sans quoi les données de démo ne sont pas créées.
 
-Codes promo : `BIENVENUE10` (-10 %), `BIJOUX15` (-15 % dès 30 000 FCFA), `MOINS3000` (-3 000 FCFA dès 20 000 FCFA).
+Codes promo : `BIENVENUE10` (-10 %), `BIJOUX15` (-15 % dès 30 000 FCFA), `MOINS3000` (-3 000 FCFA dès 20 000 FCFA), `NOEL20` (-20 %, du 25 au 31 décembre 2026).
 
 Les prix sont en francs CFA (`CURRENCY=XAF`).
 

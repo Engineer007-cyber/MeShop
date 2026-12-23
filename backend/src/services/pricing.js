@@ -20,6 +20,8 @@ async function loadCoupon(code, itemsPrice) {
   const coupon = await Coupon.findOne({ code: String(code).toUpperCase().trim(), isActive: true });
   const fail = (message) => ({ coupon: null, discount: 0, couponError: message });
   if (!coupon) return fail('Code promo invalide');
+  if (coupon.startsAt && coupon.startsAt > new Date())
+    return fail(`Code promo valable à partir du ${coupon.startsAt.toLocaleDateString('fr-FR', { timeZone: 'Africa/Douala' })}`);
   if (coupon.expiresAt && coupon.expiresAt < new Date()) return fail('Code promo expiré');
   if (coupon.usageLimit && coupon.usedCount >= coupon.usageLimit) return fail('Code promo épuisé');
   if (itemsPrice < coupon.minAmount) return fail(`Minimum d'achat de ${formatMoney(coupon.minAmount)} requis`);

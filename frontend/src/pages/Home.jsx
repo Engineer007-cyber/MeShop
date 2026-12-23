@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { useBannersQuery, useCategoriesQuery, useProductsQuery, useTestimonialsQuery } from '../app/api';
 import ProductCard, { ProductCardSkeleton } from '../components/ProductCard';
 import { Img, Stars } from '../components/ui';
-import { Arcs, ObliqueReveal, Reveal, Skeleton, Snow } from '../components/motion';
+import { Arcs, CountdownUnit, ObliqueReveal, Reveal, Skeleton, Snow } from '../components/motion';
+import { ChristmasPromo } from '../components/ChristmasPromo';
 import { useAuth, useCountdown, useDocumentTitle, useStore } from '../hooks';
 
 const AUTOPLAY_MS = 6000;
@@ -294,18 +295,6 @@ function ProductMarquee({ title, subtitle, params, to, direction = 'left' }) {
         </div>
       </Reveal>
     </section>
-  );
-}
-
-function CountdownUnit({ value, label }) {
-  return (
-    <div className="flex min-w-12 flex-col items-center rounded-lg bg-white/15 px-2 py-1.5 backdrop-blur">
-      {/* Keyed on the value: each digit change plays a short entrance animation. */}
-      <span key={value} className="text-lg font-bold tabular-nums animate-slide-up">
-        {String(value).padStart(2, '0')}
-      </span>
-      <span className="text-[10px] uppercase tracking-wide text-white/70">{label}</span>
-    </div>
   );
 }
 
@@ -624,6 +613,7 @@ export default function Home() {
     <div className="overflow-x-clip">
       <Snow />
       <HeroCarousel />
+      <ChristmasPromo />
       <JoinCard />
       <TrustBadges />
       <MarqueeBand />
