@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useBannersQuery, useCategoriesQuery, useProductsQuery, useTestimonialsQuery } from '../app/api';
 import ProductCard, { ProductCardSkeleton } from '../components/ProductCard';
 import { Img, Stars } from '../components/ui';
-import { ObliqueReveal, Reveal, Skeleton } from '../components/motion';
+import { Arcs, ObliqueReveal, Reveal, Skeleton, Snow } from '../components/motion';
 import { useAuth, useCountdown, useDocumentTitle, useStore } from '../hooks';
 
 const AUTOPLAY_MS = 6000;
@@ -418,8 +418,10 @@ function Testimonials() {
   const visible = [0, 1, 2].map((o) => reviews[(index + o) % reviews.length]).filter((r, i, arr) => arr.indexOf(r) === i);
 
   return (
-    <section className="-mb-16 mt-16 border-b border-white/10 bg-obsidian py-14 text-white">
-      <div className="container-page">
+    <section className="relative -mb-16 mt-16 overflow-hidden border-b border-white/10 bg-obsidian py-14 text-white">
+      <Arcs className="-left-28 -top-10 h-64 w-64 text-primary-light/60 sm:h-80 sm:w-80" />
+      <Arcs className="-bottom-16 -right-28 h-64 w-64 text-primary-light/60 sm:h-80 sm:w-80" />
+      <div className="container-page relative">
         <Reveal className="mb-8 text-center">
           <h2 className="section-title">Elles ont craqué pour MeShop</h2>
           <p className="mt-1 text-sm text-white/60">Avis vérifiés de nos clientes</p>
@@ -577,6 +579,8 @@ function Differences() {
     <section className="slanted relative mt-16 overflow-hidden bg-obsidian py-24 text-white sm:py-28">
       <span className="glow -left-24 top-10 h-80 w-80 bg-primary/60" aria-hidden />
       <span className="glow -right-20 bottom-10 h-96 w-96 bg-primary-light/40 [animation-delay:-8s]" aria-hidden />
+      <Arcs className="-right-28 top-8 h-64 w-64 text-primary-light/70 sm:-right-36 sm:h-96 sm:w-96" />
+      <Arcs className="-left-32 bottom-6 h-64 w-64 text-primary-light/70 sm:-left-40 sm:h-96 sm:w-96" />
       <div className="container-page relative">
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className="text-balance text-3xl font-extrabold tracking-tight sm:text-5xl">
@@ -608,6 +612,7 @@ function Tinted({ children, side = 'left' }) {
   return (
     <div className="relative">
       <span className={`glow top-4 h-72 w-72 bg-primary-light/25 ${side === 'left' ? '-left-32' : '-right-32 [animation-delay:-6s]'}`} aria-hidden />
+      <Arcs className={`top-0 h-56 w-56 text-primary-light/50 sm:h-80 sm:w-80 ${side === 'left' ? '-left-28 sm:-left-40' : '-right-28 sm:-right-40'}`} />
       <div className="relative">{children}</div>
     </div>
   );
@@ -617,6 +622,7 @@ export default function Home() {
   useDocumentTitle();
   return (
     <div className="overflow-x-clip">
+      <Snow />
       <HeroCarousel />
       <JoinCard />
       <TrustBadges />

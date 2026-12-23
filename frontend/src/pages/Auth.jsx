@@ -10,7 +10,7 @@ import {
   useResetPasswordMutation,
 } from '../app/api';
 import { Field, LogoImage } from '../components/ui';
-import { LoadingButton, ProgressBar } from '../components/motion';
+import { Arcs, LoadingButton, ProgressBar } from '../components/motion';
 import { useAuth, useDocumentTitle, useStore, useToast } from '../hooks';
 
 const BENEFITS = [
@@ -139,7 +139,7 @@ export function AuthSwitcher() {
   const state = { from: target };
 
   return (
-    <main data-mode={mode} data-switched={switched} className="auth-switch relative flex min-h-dvh flex-col overflow-clip bg-obsidian lg:grid lg:grid-cols-2 lg:bg-white">
+    <main data-mode={mode} data-switched={switched} className="auth-switch relative isolate flex min-h-dvh flex-col overflow-clip bg-obsidian lg:grid lg:grid-cols-2 lg:bg-white">
       <div className="auth-panel relative overflow-hidden bg-obsidian text-white lg:absolute lg:inset-y-0 lg:left-0 lg:z-20 lg:w-1/2">
         {/* Both photos stay mounted: they cross-fade while the panel travels. */}
         <div className="absolute inset-0 opacity-40 lg:opacity-70">
@@ -148,6 +148,8 @@ export function AuthSwitcher() {
           ))}
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/60 to-primary/30 lg:via-obsidian/40" />
+        <Arcs className="-right-20 -top-16 h-48 w-48 text-primary-light lg:-right-32 lg:top-1/4 lg:h-80 lg:w-80" />
+        <Arcs className="-left-24 top-10 h-48 w-48 text-primary-light lg:-left-64 lg:top-1/3 lg:h-80 lg:w-80" />
         {/* Keeps the logo readable on both photos. */}
         <div className="absolute inset-x-0 top-0 hidden h-48 bg-gradient-to-b from-obsidian/70 to-transparent lg:block" />
         <div className="relative flex h-full flex-col px-4 pb-14 pt-4 sm:px-8 lg:max-h-dvh lg:p-12">
@@ -176,7 +178,10 @@ export function AuthSwitcher() {
           </div>
         </div>
       </div>
-      <div className="relative -mt-8 flex-1 overflow-clip rounded-t-3xl bg-white lg:contents">
+      <div className="relative isolate -mt-8 flex-1 overflow-clip rounded-t-3xl bg-white lg:contents">
+        {/* Behind the forms; on desktop the photo panel covers the arcs of the side it is on. */}
+        <Arcs className="-left-32 bottom-8 -z-10 h-56 w-56 text-primary-light/50 lg:-left-56 lg:bottom-auto lg:top-1/2 lg:h-80 lg:w-80" />
+        <Arcs className="-right-32 top-24 -z-10 h-56 w-56 text-primary-light/50 lg:-right-52 lg:top-16 lg:h-80 lg:w-80" />
         <div className="px-5 pt-8 sm:px-8 lg:hidden">
           <AuthTabs mode={mode} state={state} />
         </div>
@@ -206,6 +211,8 @@ function AuthShell({ title, subtitle, children }) {
       <div className="relative overflow-hidden bg-obsidian text-white lg:sticky lg:top-0 lg:h-dvh">
         <img src="/uploads/seed/hero-shopping.webp" alt="" className="absolute inset-0 h-full w-full object-cover object-[50%_75%] opacity-40 lg:object-center lg:opacity-70" />
         <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/60 to-primary/30 lg:via-obsidian/40" />
+        <Arcs className="-right-20 -top-16 h-48 w-48 text-primary-light lg:-right-32 lg:top-1/4 lg:h-80 lg:w-80" />
+        <Arcs className="-left-24 top-10 h-48 w-48 text-primary-light lg:-left-64 lg:top-1/3 lg:h-80 lg:w-80" />
         <div className="relative flex h-full flex-col px-4 pb-14 pt-4 sm:px-8 lg:p-12">
           <Link to="/" className="-ml-2 inline-flex min-h-11 items-center gap-2 self-start rounded-lg px-2 text-sm font-medium text-white/80 transition hover:text-white lg:hidden">
             <i className="fa-solid fa-arrow-left" /> Retour à la boutique
@@ -230,7 +237,8 @@ function AuthShell({ title, subtitle, children }) {
           </div>
         </div>
       </div>
-      <div className="relative -mt-8 flex flex-1 flex-col rounded-t-3xl bg-white px-5 pb-8 pt-8 sm:px-8 lg:mt-0 lg:rounded-none lg:py-12">
+      <div className="relative isolate -mt-8 flex flex-1 flex-col overflow-clip rounded-t-3xl bg-white px-5 pb-8 pt-8 sm:px-8 lg:mt-0 lg:rounded-none lg:py-12">
+        <Arcs className="-right-32 top-24 -z-10 h-56 w-56 text-primary-light/50 lg:-right-52 lg:h-80 lg:w-80" />
         <Link to="/" className="mb-6 hidden min-h-11 items-center gap-2 self-start text-sm font-medium text-muted transition hover:text-primary lg:inline-flex">
           <i className="fa-solid fa-arrow-left" /> Retour à la boutique
         </Link>

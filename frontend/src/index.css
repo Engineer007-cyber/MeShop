@@ -142,6 +142,14 @@
   .glow { position: absolute; border-radius: 9999px; filter: blur(70px); pointer-events: none; animation: drift 16s ease-in-out infinite alternate; }
   .marquee { display: flex; width: max-content; animation: marquee 32s linear infinite; }
   .marquee-band:hover .marquee { animation-play-state: paused; }
+  .arc { transform-origin: 100px 100px; animation: spin linear infinite; }
+  .snowflake { position: absolute; top: -24px; opacity: 0; animation: snowfall linear infinite; }
+  @keyframes snowfall {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 0 }
+    10% { opacity: 0.6 }
+    85% { opacity: 0.5 }
+    100% { transform: translate(var(--drift), 105vh) rotate(300deg); opacity: 0 }
+  }
   @keyframes drift { from { transform: translate(0, 0) scale(1) } to { transform: translate(40px, -30px) scale(1.15) } }
   @keyframes marquee { to { transform: translateX(-50%) } }
 }
@@ -151,7 +159,8 @@
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
   .oblique { opacity: 1; transform: rotate(var(--tilt, 0deg)); transition-delay: 0s !important; }
-  .marquee, .glow { animation: none !important; }
+  .marquee, .glow, .arc { animation: none !important; }
+  .snow { display: none; }
   .auth-switch *, .auth-stagger > * { transition-delay: 0s !important; animation-delay: 0s !important; }
 }
 

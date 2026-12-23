@@ -183,6 +183,59 @@ export function ObliqueReveal({ children, from = 'left', tilt = 0, delay = 0, cl
   );
 }
 
+// radius, stroke width, visible share of the circle (%), seconds per turn (negative: the other way), opacity
+const ARCS = [
+  [94, 3, 38, 26, 0.55],
+  [78, 7, 24, -18, 0.8],
+  [60, 2.5, 55, 34, 0.45],
+  [44, 5, 30, -14, 0.65],
+];
+
+/** Decorative arcs turning around the same centre. Size, position and colour come from `className`. */
+export function Arcs({ className = '' }) {
+  return (
+    <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" strokeLinecap="round" className={`pointer-events-none absolute ${className}`} aria-hidden>
+      {ARCS.map(([r, width, share, turn, opacity]) => (
+        <circle
+          key={r}
+          cx="100"
+          cy="100"
+          r={r}
+          pathLength="100"
+          strokeWidth={width}
+          strokeDasharray={`${share} ${100 - share}`}
+          opacity={opacity}
+          className="arc"
+          style={{ animationDuration: `${Math.abs(turn)}s`, animationDirection: turn < 0 ? 'reverse' : 'normal' }}
+        />
+      ))}
+    </svg>
+  );
+}
+
+// Fixed values (no Math.random in render): left %, size px, fall s, delay s, sideways drift px
+const FLAKES = [
+  [4, 12, 15, -2, 40], [12, 9, 19, -11, -30], [19, 15, 13, -7, 50], [27, 8, 21, -16, 30], [35, 12, 17, -4, -45],
+  [43, 10, 20, -13, 35], [51, 14, 14, -9, -35], [59, 8, 22, -1, 45], [66, 12, 16, -12, -50], [74, 10, 18, -6, 30],
+  [81, 15, 13, -10, -40], [88, 9, 21, -18, 35], [95, 12, 16, -3, -30], [31, 9, 18, -8, 40],
+];
+
+/** Small snowflakes falling over the page, behind the header; never catches clicks. */
+export function Snow() {
+  return (
+    <div className="snow pointer-events-none fixed inset-0 z-30 overflow-hidden text-primary-light" aria-hidden>
+      {FLAKES.map(([left, size, fall, delay, drift], i) => (
+        <i
+          key={left}
+          // Phones get every other flake.
+          className={`fa-regular fa-snowflake snowflake ${i % 2 ? 'max-md:hidden' : ''}`}
+          style={{ left: `${left}%`, fontSize: size, animationDuration: `${fall}s`, animationDelay: `${delay}s`, '--drift': `${drift}px` }}
+        />
+      ))}
+    </div>
+  );
+}
+
 /** Animates a number from 0 to `value` (dashboard tiles). */
 export function CountUp({ value, format = (n) => Math.round(n).toLocaleString('fr-FR'), duration = 900 }) {
   const [display, setDisplay] = useState(0);
