@@ -112,7 +112,7 @@ function MonthlyChart({ title, data, dataKey, format, height = 280 }) {
             <BarChart data={data} margin={{ top: 4, right: 4, left: 0, bottom: 0 }} barCategoryGap="28%">
               <CartesianGrid vertical={false} stroke={GRID} />
               <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fill: AXIS, fontSize: 11 }} interval="preserveStartEnd" />
-              <YAxis tickLine={false} axisLine={false} tick={{ fill: AXIS, fontSize: 11 }} width={56} tickFormatter={(v) => (v >= 1000 ? `${Math.round(v / 100) / 10}k` : v)} />
+              <YAxis tickLine={false} axisLine={false} tick={{ fill: AXIS, fontSize: 11 }} width={56} tickFormatter={(v) => (v >= 1e6 ? `${Math.round(v / 1e5) / 10}M` : v >= 1000 ? `${Math.round(v / 100) / 10}k` : v)} />
               <Tooltip cursor={{ fill: 'rgba(107,70,193,0.06)' }} content={<ChartTooltip format={format} />} />
               <Bar dataKey={dataKey} fill={PRIMARY} radius={[4, 4, 0, 0]} maxBarSize={36} activeBar={{ fill: '#8B5CF6' }} />
             </BarChart>

@@ -26,7 +26,6 @@ export const asyncHandler = (fn) => (req, res, next) => Promise.resolve(fn(req, 
 
 export const escapeRegex = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-export const round2 = (n) => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
 
 export const parsePagination = (query, { defaultLimit = 12, maxLimit = 100 } = {}) => {
   const page = Math.max(1, parseInt(query.page, 10) || 1);

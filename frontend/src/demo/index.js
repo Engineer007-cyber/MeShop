@@ -12,7 +12,7 @@ const withDeadline = (item, key) => (item.endsInDays ? { ...item, [key]: inDays(
 const products = data.products.map((p) => withDeadline(p, 'dealEndsAt'));
 const banners = data.banners.map((b) => withDeadline(b, 'endsAt'));
 
-const round2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+const roundMoney = Math.round; // XAF has no cents
 const normalize = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const bySold = (a, b) => b.sold - a.sold || b.ratings.count - a.ratings.count;
 
@@ -87,17 +87,17 @@ function quote({ items = [] }) {
       stock: resolved.stock,
       requestedQuantity: requested,
       quantity,
-      lineTotal: round2(resolved.unitPrice * quantity),
+      lineTotal: roundMoney(resolved.unitPrice * quantity),
     });
   }
   const itemsCount = lines.reduce((s, l) => s + l.quantity, 0);
-  const itemsPrice = round2(lines.reduce((s, l) => s + l.lineTotal, 0));
+  const itemsPrice = roundMoney(lines.reduce((s, l) => s + l.lineTotal, 0));
   const shippingPrice = !itemsCount || itemsPrice >= freeShippingThreshold ? 0 : shippingMethods[0].price;
   return {
     lines, issues, currency, itemsCount, itemsPrice, shippingPrice, taxRate, freeShippingThreshold,
     discountPrice: 0, couponCode: null, couponError: null, shippingMethod: 'standard',
-    taxPrice: round2(itemsPrice - itemsPrice / (1 + taxRate)),
-    totalPrice: round2(itemsPrice + shippingPrice),
+    taxPrice: roundMoney(itemsPrice - itemsPrice / (1 + taxRate)),
+    totalPrice: roundMoney(itemsPrice + shippingPrice),
   };
 }
 

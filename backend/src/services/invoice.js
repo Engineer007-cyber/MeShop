@@ -27,7 +27,8 @@ export async function generateInvoice(order, user) {
   fs.mkdirSync(env.paths.invoices, { recursive: true });
   const invoiceNumber = order.invoiceNumber || `FAC-${new Date().getFullYear()}-${order.orderNumber.slice(3)}`;
   const filePath = path.join(env.paths.invoices, `${invoiceNumber}.pdf`);
-  const money = (n) => formatMoney(n, order.currency);
+  // The PDF font has no narrow no-break space (thousands separator).
+  const money = (n) => formatMoney(n, order.currency).replaceAll('\u202f', '\u00a0');
 
   await new Promise((resolve, reject) => {
     const doc = new PDFDocument({ size: 'A4', margin: 50 });
@@ -82,7 +83,8 @@ export async function generateInvoice(order, user) {
     row('Sous-total', money(order.itemsPrice));
     if (order.discountPrice) row(`Remise${order.couponCode ? ` (${order.couponCode})` : ''}`, `- ${money(order.discountPrice)}`);
     row(`Livraison ${SHIPPING_METHODS[order.shippingMethod]?.label || ''}`, money(order.shippingPrice));
-    row(`dont TVA (${Math.round(env.taxRate * 100)} %)`, money(order.taxPrice));
+    const taxRate = new Intl.NumberFormat('fr-FR', { style: 'percent', maximumFractionDigits: 2 }).format(env.taxRate).replaceAll('\u202f', '\u00a0');
+    row(`dont TVA (${taxRate})`, money(order.taxPrice));
     row('Total TTC', money(order.totalPrice), true);
 
     doc.fillColor(GRAY).fontSize(9).text('Merci pour votre achat sur MeShop !', 50, 760, { align: 'center', width: 495 });

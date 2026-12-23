@@ -1,5 +1,9 @@
-export const formatMoney = (amount, currency = 'EUR') =>
+export const formatMoney = (amount, currency = 'XAF') =>
   new Intl.NumberFormat('fr-FR', { style: 'currency', currency }).format(Number(amount) || 0);
+
+/** 0.1925 → "19,25 %" */
+export const formatPercent = (rate) =>
+  new Intl.NumberFormat('fr-FR', { style: 'percent', maximumFractionDigits: 2 }).format(rate);
 
 export const formatDate = (date, opts = { day: '2-digit', month: 'short', year: 'numeric' }) =>
   date ? new Date(date).toLocaleDateString('fr-FR', opts) : '—';

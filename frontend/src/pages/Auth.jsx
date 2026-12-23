@@ -14,7 +14,7 @@ import { LoadingButton, ProgressBar } from '../components/motion';
 import { useAuth, useDocumentTitle, useStore, useToast } from '../hooks';
 
 const BENEFITS = [
-  ['fa-truck-fast', 'Livraison offerte dès 50 €'],
+  ['fa-truck-fast', 'Livraison offerte dès 30 000 FCFA'],
   ['fa-rotate-left', '30 jours pour changer d’avis'],
   ['fa-lock', 'Paiement 100 % sécurisé'],
 ];
@@ -54,6 +54,12 @@ function LegalLinks({ className = '' }) {
     </p>
   );
 }
+
+/** Panel photo of each mode: the register one is the second slide of the home page. */
+const PANEL_PHOTOS = {
+  login: ['/uploads/seed/hero-shopping.webp', 'object-[50%_75%] lg:object-center'],
+  register: ['/uploads/seed/hero-soiree.webp', 'object-[0%_18%] max-lg:w-[200%] max-lg:max-w-none lg:object-[4%_center]'],
+};
 
 const PANEL_COPY = {
   login: {
@@ -135,8 +141,15 @@ export function AuthSwitcher() {
   return (
     <main data-mode={mode} data-switched={switched} className="auth-switch relative flex min-h-dvh flex-col overflow-clip bg-obsidian lg:grid lg:grid-cols-2 lg:bg-white">
       <div className="auth-panel relative overflow-hidden bg-obsidian text-white lg:absolute lg:inset-y-0 lg:left-0 lg:z-20 lg:w-1/2">
-        <img src="/uploads/seed/hero-shopping.webp" alt="" className="auth-photo absolute inset-0 h-full w-full object-cover object-[50%_75%] opacity-40 lg:object-center lg:opacity-70" />
+        {/* Both photos stay mounted: they cross-fade while the panel travels. */}
+        <div className="absolute inset-0 opacity-40 lg:opacity-70">
+          {Object.entries(PANEL_PHOTOS).map(([id, [src, framing]]) => (
+            <img key={id} src={src} alt="" data-active={mode === id} className={`auth-photo absolute inset-0 h-full w-full object-cover ${framing}`} />
+          ))}
+        </div>
         <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/60 to-primary/30 lg:via-obsidian/40" />
+        {/* Keeps the logo readable on both photos. */}
+        <div className="absolute inset-x-0 top-0 hidden h-48 bg-gradient-to-b from-obsidian/70 to-transparent lg:block" />
         <div className="relative flex h-full flex-col px-4 pb-14 pt-4 sm:px-8 lg:max-h-dvh lg:p-12">
           <Link to="/" className="-ml-2 inline-flex min-h-11 items-center gap-2 self-start rounded-lg px-2 text-sm font-medium text-white/80 transition hover:text-white lg:hidden">
             <i className="fa-solid fa-arrow-left" /> Retour à la boutique

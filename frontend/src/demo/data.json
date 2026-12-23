@@ -1,18 +1,18 @@
 {
  "config": {
-  "currency": "EUR",
-  "taxRate": 0.2,
-  "freeShippingThreshold": 50,
+  "currency": "XAF",
+  "taxRate": 0.1925,
+  "freeShippingThreshold": 30000,
   "shippingMethods": [
    {
     "id": "standard",
     "label": "Standard (3-5 jours)",
-    "price": 4.99
+    "price": 3000
    },
    {
     "id": "express",
     "label": "Express (24-48h)",
-    "price": 12.99
+    "price": 8500
    }
   ],
   "gateways": {
@@ -77,7 +77,7 @@
   {
    "_id": "6b2a923ad921fc6d2a128f13",
    "title": "Tombez amoureux du shopping avec MeShop",
-   "subtitle": "Mode, beauté et bijoux sélectionnés avec soin. Livraison offerte dès 50 €.",
+   "subtitle": "Mode, beauté et bijoux sélectionnés avec soin. Livraison offerte dès 30 000 FCFA.",
    "image": "/uploads/seed/hero-shopping.webp",
    "ctaText": "Acheter maintenant",
    "ctaLink": "/shop",
@@ -127,7 +127,7 @@
   {
    "_id": "6b2a923ad921fc6d2a128f17",
    "title": "Semaine des bijoux",
-   "subtitle": "Code BIJOUX15 : -15 % dès 50 € d’achat.",
+   "subtitle": "Code BIJOUX15 : -15 % dès 30 000 FCFA d’achat.",
    "image": "/uploads/seed/bagues.webp",
    "ctaText": "Voir les bijoux",
    "ctaLink": "/shop?category=bijoux",
@@ -169,7 +169,7 @@
     "name": "Accessoires",
     "slug": "accessoires"
    },
-   "price": 29.9,
+   "price": 19500,
    "stockSKU": 40,
    "images": [
     "/uploads/seed/sac-meshop.webp"
@@ -185,7 +185,7 @@
    "isActive": true,
    "variants": [],
    "createdAt": "2026-12-22T15:07:38.913Z",
-   "effectivePrice": 29.9,
+   "effectivePrice": 19500,
    "stockStatus": "in_stock"
   },
   {
@@ -203,8 +203,8 @@
     "name": "Bijoux",
     "slug": "bijoux"
    },
-   "price": 129,
-   "discountPrice": 109,
+   "price": 84500,
+   "discountPrice": 71500,
    "stockSKU": 0,
    "images": [
     "/uploads/seed/montre.webp"
@@ -220,7 +220,7 @@
    "isActive": true,
    "variants": [],
    "createdAt": "2026-12-22T15:07:38.909Z",
-   "effectivePrice": 109,
+   "effectivePrice": 71500,
    "stockStatus": "out_of_stock"
   },
   {
@@ -238,7 +238,7 @@
     "name": "Bijoux",
     "slug": "bijoux"
    },
-   "price": 59,
+   "price": 38500,
    "stockSKU": 17,
    "variants": [
     {
@@ -282,7 +282,7 @@
    "isFeatured": false,
    "isActive": true,
    "createdAt": "2026-12-22T15:07:38.901Z",
-   "effectivePrice": 59,
+   "effectivePrice": 38500,
    "stockStatus": "in_stock",
    "endsInDays": 5
   },
@@ -301,7 +301,7 @@
     "name": "Bijoux",
     "slug": "bijoux"
    },
-   "price": 79,
+   "price": 52000,
    "stockSKU": 9,
    "images": [
     "/uploads/seed/pendentif.webp"
@@ -317,7 +317,7 @@
    "isActive": true,
    "variants": [],
    "createdAt": "2026-12-22T15:07:38.896Z",
-   "effectivePrice": 79,
+   "effectivePrice": 52000,
    "stockStatus": "in_stock"
   },
   {
@@ -335,7 +335,7 @@
     "name": "Bijoux",
     "slug": "bijoux"
    },
-   "price": 149,
+   "price": 97500,
    "stockSKU": 5,
    "images": [
     "/uploads/seed/collier-rubis.webp"
@@ -351,7 +351,7 @@
    "isActive": true,
    "variants": [],
    "createdAt": "2026-12-22T15:07:38.891Z",
-   "effectivePrice": 149,
+   "effectivePrice": 97500,
    "stockStatus": "low_stock"
   },
   {
@@ -369,7 +369,7 @@
     "name": "Beauté",
     "slug": "beaute"
    },
-   "price": 59.9,
+   "price": 39500,
    "stockSKU": 12,
    "images": [
     "/uploads/seed/coffret-maquillage.webp",
@@ -388,7 +388,7 @@
    "isActive": true,
    "variants": [],
    "createdAt": "2026-12-22T15:07:38.881Z",
-   "effectivePrice": 59.9,
+   "effectivePrice": 39500,
    "stockStatus": "in_stock"
   },
   {
@@ -406,8 +406,8 @@
     "name": "Beauté",
     "slug": "beaute"
    },
-   "price": 24.9,
-   "discountPrice": 19.9,
+   "price": 16500,
+   "discountPrice": 13000,
    "stockSKU": 22,
    "images": [
     "/uploads/seed/poudre-perles.webp"
@@ -423,7 +423,7 @@
    "isActive": true,
    "variants": [],
    "createdAt": "2026-12-22T15:07:38.875Z",
-   "effectivePrice": 19.9,
+   "effectivePrice": 13000,
    "stockStatus": "in_stock"
   },
   {
@@ -441,7 +441,7 @@
     "name": "Beauté",
     "slug": "beaute"
    },
-   "price": 9.9,
+   "price": 6500,
    "stockSKU": 48,
    "variants": [
     {
@@ -485,7 +485,7 @@
    "isFeatured": false,
    "isActive": true,
    "createdAt": "2026-12-22T15:07:38.872Z",
-   "effectivePrice": 9.9,
+   "effectivePrice": 6500,
    "stockStatus": "in_stock"
   },
   {
@@ -503,7 +503,7 @@
     "name": "Beauté",
     "slug": "beaute"
    },
-   "price": 19.9,
+   "price": 13000,
    "stockSKU": 43,
    "variants": [
     {
@@ -551,7 +551,7 @@
    "isFeatured": true,
    "isActive": true,
    "createdAt": "2026-12-22T15:07:38.865Z",
-   "effectivePrice": 19.9,
+   "effectivePrice": 13000,
    "stockStatus": "in_stock"
   },
   {
@@ -569,7 +569,7 @@
     "name": "Vêtements",
     "slug": "vetements"
    },
-   "price": 69.9,
+   "price": 46000,
    "stockSKU": 3,
    "images": [
     "/uploads/seed/robe-rouge.webp"
@@ -589,7 +589,7 @@
    "isActive": true,
    "variants": [],
    "createdAt": "2026-12-22T15:07:38.854Z",
-   "effectivePrice": 69.9,
+   "effectivePrice": 46000,
    "stockStatus": "low_stock"
   },
   {
@@ -607,8 +607,8 @@
     "name": "Vêtements",
     "slug": "vetements"
    },
-   "price": 119,
-   "discountPrice": 89,
+   "price": 78000,
+   "discountPrice": 58500,
    "stockSKU": 10,
    "variants": [
     {
@@ -665,7 +665,7 @@
    "isFeatured": true,
    "isActive": true,
    "createdAt": "2026-12-22T15:07:38.848Z",
-   "effectivePrice": 89,
+   "effectivePrice": 58500,
    "stockStatus": "in_stock",
    "endsInDays": 3
   },
@@ -684,7 +684,7 @@
     "name": "Vêtements",
     "slug": "vetements"
    },
-   "price": 139,
+   "price": 91000,
    "stockSKU": 14,
    "variants": [
     {
@@ -741,7 +741,7 @@
    "isFeatured": true,
    "isActive": true,
    "createdAt": "2026-12-22T15:07:38.842Z",
-   "effectivePrice": 139,
+   "effectivePrice": 91000,
    "stockStatus": "in_stock"
   },
   {
@@ -759,7 +759,7 @@
     "name": "Vêtements",
     "slug": "vetements"
    },
-   "price": 49.9,
+   "price": 32500,
    "stockSKU": 41,
    "variants": [
     {
@@ -812,7 +812,7 @@
    "isFeatured": false,
    "isActive": true,
    "createdAt": "2026-12-22T15:07:38.836Z",
-   "effectivePrice": 49.9,
+   "effectivePrice": 32500,
    "stockStatus": "in_stock"
   },
   {
@@ -830,8 +830,8 @@
     "name": "Vêtements",
     "slug": "vetements"
    },
-   "price": 99,
-   "discountPrice": 79,
+   "price": 65000,
+   "discountPrice": 52000,
    "stockSKU": 14,
    "variants": [
     {
@@ -888,7 +888,7 @@
    "isFeatured": false,
    "isActive": true,
    "createdAt": "2026-12-22T15:07:38.830Z",
-   "effectivePrice": 79,
+   "effectivePrice": 52000,
    "stockStatus": "in_stock"
   },
   {
@@ -906,7 +906,7 @@
     "name": "Vêtements",
     "slug": "vetements"
    },
-   "price": 74.9,
+   "price": 49000,
    "stockSKU": 22,
    "variants": [
     {
@@ -963,7 +963,7 @@
    "isFeatured": true,
    "isActive": true,
    "createdAt": "2026-12-22T15:07:38.765Z",
-   "effectivePrice": 74.9,
+   "effectivePrice": 49000,
    "stockStatus": "in_stock"
   },
   {
@@ -981,8 +981,8 @@
     "name": "Vêtements",
     "slug": "vetements"
    },
-   "price": 89.9,
-   "discountPrice": 69.9,
+   "price": 59000,
+   "discountPrice": 46000,
    "stockSKU": 29,
    "variants": [
     {
@@ -1043,7 +1043,7 @@
    "isFeatured": true,
    "isActive": true,
    "createdAt": "2026-12-22T15:07:38.072Z",
-   "effectivePrice": 69.9,
+   "effectivePrice": 46000,
    "stockStatus": "in_stock"
   }
  ],
@@ -1941,7 +1941,7 @@
   }
  ],
  "priceRange": {
-  "min": 9,
-  "max": 149
+  "min": 6500,
+  "max": 97500
  }
 }

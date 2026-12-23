@@ -8,6 +8,7 @@
 import { pathToFileURL } from 'node:url';
 import slugify from 'slugify';
 import { env } from '../config/env.js';
+import { roundMoney } from '../services/pricing.js';
 import { prepareSeedImages } from './images.js';
 import { Banner, Cart, Category, Coupon, Order, Product, Review, Subscriber, User } from '../models/index.js';
 
@@ -57,49 +58,49 @@ export async function seed({ reset = false } = {}) {
   const fabric = (v) => ({ name: 'Matière', value: v });
   const productsData = [
     {
-      title: 'Blazer Ivoire Élégance', brand: 'MeShop Atelier', category: cat.vetements, price: 89.9, discountPrice: 69.9,
+      title: 'Blazer Ivoire Élégance', brand: 'MeShop Atelier', category: cat.vetements, price: 59000, discountPrice: 46000,
       images: [img.blazerIvory], isFeatured: true, variants: sizes('BLZ-IVO', [6, 12, 8, 3]),
       description: 'Blazer coupe droite à un bouton, revers crantés et poches à rabat. Une pièce intemporelle qui sublime chaque tenue, du bureau au dîner.',
       attributes: [fabric('Polyester recyclé & viscose'), { name: 'Coupe', value: 'Droite' }, { name: 'Entretien', value: 'Lavage à 30°C' }],
     },
     {
-      title: 'Robe Émeraude Nœud', brand: 'MeShop Atelier', category: cat.vetements, price: 74.9,
+      title: 'Robe Émeraude Nœud', brand: 'MeShop Atelier', category: cat.vetements, price: 49000,
       images: [img.dressBow], isFeatured: true, variants: sizes('RB-EME', [4, 9, 7, 2]),
       description: 'Robe midi vert émeraude à décolleté cœur, manches bouffantes et nœud sculptural. Parfaite pour les beaux jours et les cérémonies.',
       attributes: [fabric('Crêpe fluide'), { name: 'Longueur', value: 'Midi' }],
     },
     {
-      title: 'Robe Satin Vert Forêt', brand: 'Maison Lune', category: cat.vetements, price: 99, discountPrice: 79,
+      title: 'Robe Satin Vert Forêt', brand: 'Maison Lune', category: cat.vetements, price: 65000, discountPrice: 52000,
       images: [img.dressSatin], variants: sizes('RB-SAT', [3, 5, 5, 1]),
       description: 'Robe portefeuille en satin fluide, encolure en V torsadée et ceinture à nouer. Un tombé lumineux pour vos soirées.',
       attributes: [fabric('Satin'), { name: 'Manches', value: '3/4 bouffantes' }],
     },
     {
-      title: 'Blouse Cache-Cœur Crème', brand: 'Maison Lune', category: cat.vetements, price: 49.9,
+      title: 'Blouse Cache-Cœur Crème', brand: 'Maison Lune', category: cat.vetements, price: 32500,
       images: [img.blouse], variants: sizes('BL-CRM', [10, 15, 10, 6]),
       description: 'Blouse cache-cœur satinée, manches longues élastiquées et lien à nouer à la taille. Se porte aussi bien avec un jean qu’un pantalon tailleur.',
       attributes: [fabric('Satin de viscose')],
     },
     {
-      title: 'Tailleur Camel Signature', brand: 'MeShop Atelier', category: cat.vetements, price: 139,
+      title: 'Tailleur Camel Signature', brand: 'MeShop Atelier', category: cat.vetements, price: 91000,
       images: [img.suitCamel], isFeatured: true, variants: sizes('TL-CML', [2, 6, 4, 2]),
       description: 'Ensemble veste cintrée et pantalon taille haute à ceinture nouée. L’élégance professionnelle, version chaleureuse.',
       attributes: [fabric('Crêpe stretch'), { name: 'Inclus', value: 'Veste + pantalon' }],
     },
     {
-      title: 'Robe de Soirée Pailletée Argent', brand: 'Nuit Étoilée', category: cat.vetements, price: 119, discountPrice: 89,
+      title: 'Robe de Soirée Pailletée Argent', brand: 'Nuit Étoilée', category: cat.vetements, price: 78000, discountPrice: 58500,
       images: [img.silver], isFeatured: true, dealEndsAt: days(3), variants: sizes('RB-ARG', [3, 4, 2, 1]),
       description: 'Robe courte à fines bretelles entièrement brodée de sequins argentés. Brillez à toutes vos fêtes !',
       attributes: [fabric('Tulle & sequins'), { name: 'Longueur', value: 'Courte' }],
     },
     {
-      title: 'Robe Rouge Passion', brand: 'Nuit Étoilée', category: cat.vetements, price: 69.9,
+      title: 'Robe Rouge Passion', brand: 'Nuit Étoilée', category: cat.vetements, price: 46000,
       images: [img.red], stockSKU: 3,
       description: 'Robe rouge à bretelles et corsage plissé, taille ajustée. La pièce audacieuse de votre garde-robe.',
       attributes: [fabric('Mousseline'), { name: 'Taille unique', value: 'S/M' }],
     },
     {
-      title: 'Rouge à Lèvres Velours', brand: 'Lumière Beauté', category: cat.beaute, price: 19.9,
+      title: 'Rouge à Lèvres Velours', brand: 'Lumière Beauté', category: cat.beaute, price: 13000,
       images: [img.lipstick], isFeatured: true,
       variants: [
         { sku: 'RAL-FRA', name: 'Framboise', options: { teinte: 'Framboise' }, stock: 25 },
@@ -110,7 +111,7 @@ export async function seed({ reset = false } = {}) {
       attributes: [{ name: 'Fini', value: 'Mat velours' }, { name: 'Contenance', value: '3,5 g' }],
     },
     {
-      title: 'Vernis à Ongles Glossy', brand: 'Lumière Beauté', category: cat.beaute, price: 9.9,
+      title: 'Vernis à Ongles Glossy', brand: 'Lumière Beauté', category: cat.beaute, price: 6500,
       images: [img.polish],
       variants: [
         { sku: 'VRN-ROS', name: 'Rose bonbon', options: { teinte: 'Rose bonbon' }, stock: 30 },
@@ -121,31 +122,31 @@ export async function seed({ reset = false } = {}) {
       attributes: [{ name: 'Contenance', value: '10 ml' }],
     },
     {
-      title: 'Poudre Perles Bonne Mine', brand: 'Lumière Beauté', category: cat.beaute, price: 24.9, discountPrice: 19.9,
+      title: 'Poudre Perles Bonne Mine', brand: 'Lumière Beauté', category: cat.beaute, price: 16500, discountPrice: 13000,
       images: [img.blush], stockSKU: 22,
       description: 'Perles de poudre illuminatrices pour un teint frais et un effet bonne mine naturel.',
       attributes: [{ name: 'Contenance', value: '25 g' }],
     },
     {
-      title: 'Coffret Maquillage Essentiel', brand: 'Lumière Beauté', category: cat.beaute, price: 59.9,
+      title: 'Coffret Maquillage Essentiel', brand: 'Lumière Beauté', category: cat.beaute, price: 39500,
       images: [img.makeupSet, img.lipstick, img.polish, img.blush], isFeatured: true, stockSKU: 12,
       description: 'Le kit complet : rouge à lèvres, deux vernis, poudre perles et pinceau kabuki. L’idée cadeau parfaite.',
       attributes: [{ name: 'Contenu', value: '5 produits' }],
     },
     {
-      title: 'Collier Rubis Royal', brand: 'Éclat d’Or', category: cat.bijoux, price: 149,
+      title: 'Collier Rubis Royal', brand: 'Éclat d’Or', category: cat.bijoux, price: 97500,
       images: [img.necklace], isFeatured: true, stockSKU: 5,
       description: 'Collier plastron doré orné de pierres rouges façon rubis. Une pièce statement pour les grandes occasions.',
       attributes: [{ name: 'Métal', value: 'Laiton plaqué or 18 carats' }],
     },
     {
-      title: 'Pendentif Améthyste Doré', brand: 'Éclat d’Or', category: cat.bijoux, price: 79,
+      title: 'Pendentif Améthyste Doré', brand: 'Éclat d’Or', category: cat.bijoux, price: 52000,
       images: [img.pendant], stockSKU: 9,
       description: 'Double chaîne fine et pendentif pierre violette, en écho à l’univers MeShop.',
       attributes: [{ name: 'Longueur', value: '42 + 5 cm' }],
     },
     {
-      title: 'Bagues Trio Or', brand: 'Éclat d’Or', category: cat.bijoux, price: 59, dealEndsAt: days(5),
+      title: 'Bagues Trio Or', brand: 'Éclat d’Or', category: cat.bijoux, price: 38500, dealEndsAt: days(5),
       images: [img.rings],
       variants: [
         { sku: 'BAG-52', name: 'Taille 52', options: { taille: '52' }, stock: 6 },
@@ -156,13 +157,13 @@ export async function seed({ reset = false } = {}) {
       attributes: [{ name: 'Métal', value: 'Acier inoxydable doré' }],
     },
     {
-      title: 'Montre Dorée Classique', brand: 'Éclat d’Or', category: cat.bijoux, price: 129, discountPrice: 109,
+      title: 'Montre Dorée Classique', brand: 'Éclat d’Or', category: cat.bijoux, price: 84500, discountPrice: 71500,
       images: [img.watch], stockSKU: 0,
       description: 'Montre à cadran nacré et bracelet maillons dorés. Mouvement quartz, étanche 3 ATM.',
       attributes: [{ name: 'Diamètre', value: '32 mm' }],
     },
     {
-      title: 'Tote Bag MeShop Violet', brand: 'MeShop', category: cat.accessoires, price: 29.9,
+      title: 'Tote Bag MeShop Violet', brand: 'MeShop', category: cat.accessoires, price: 19500,
       images: [img.bag], stockSKU: 40, isFeatured: true,
       description: 'Le sac emblématique MeShop, en papier kraft renforcé violet avec cœur. Pour emporter vos coups de cœur partout.',
       attributes: [{ name: 'Dimensions', value: '38 × 30 × 12 cm' }],
@@ -180,7 +181,7 @@ export async function seed({ reset = false } = {}) {
     {
       placement: 'hero', order: 1, image: img.heroMain,
       title: 'Tombez amoureux du shopping avec MeShop',
-      subtitle: 'Mode, beauté et bijoux sélectionnés avec soin. Livraison offerte dès 50 €.',
+      subtitle: 'Mode, beauté et bijoux sélectionnés avec soin. Livraison offerte dès 30 000 FCFA.',
       ctaText: 'Acheter maintenant', ctaLink: '/shop',
     },
     {
@@ -202,7 +203,7 @@ export async function seed({ reset = false } = {}) {
     },
     {
       placement: 'deal', order: 2, image: img.rings,
-      title: 'Semaine des bijoux', subtitle: 'Code BIJOUX15 : -15 % dès 50 € d’achat.',
+      title: 'Semaine des bijoux', subtitle: 'Code BIJOUX15 : -15 % dès 30 000 FCFA d’achat.',
       discountLabel: '-15 %', ctaText: 'Voir les bijoux', ctaLink: '/shop?category=bijoux', endsAt: days(5),
     },
     {
@@ -214,8 +215,8 @@ export async function seed({ reset = false } = {}) {
 
   await Coupon.insertMany([
     { code: 'BIENVENUE10', type: 'percent', value: 10 },
-    { code: 'BIJOUX15', type: 'percent', value: 15, minAmount: 50, expiresAt: days(30) },
-    { code: 'MOINS5', type: 'fixed', value: 5, minAmount: 30 },
+    { code: 'BIJOUX15', type: 'percent', value: 15, minAmount: 30000, expiresAt: days(30) },
+    { code: 'MOINS3000', type: 'fixed', value: 3000, minAmount: 20000 },
   ]);
 
   console.log('[seed] Creating users, reviews and order history...');
@@ -269,7 +270,7 @@ export async function seed({ reset = false } = {}) {
         variantSku: variant?.sku, variantName: variant?.name, quantity, price: resolved.unitPrice,
       });
     }
-    const itemsPrice = Math.round(items.reduce((s, it) => s + it.price * it.quantity, 0) * 100) / 100;
+    const itemsPrice = roundMoney(items.reduce((s, it) => s + it.price * it.quantity, 0));
     const shippingPrice = itemsPrice >= env.freeShippingThreshold ? 0 : env.standardShipping;
     const status = daysAgo < 4 ? pick(['Processing', 'Shipped']) : pick(statuses);
     const history = [{ status: 'Pending', at: createdAt, note: 'Commande créée' }, { status: 'Processing', at: createdAt, note: 'Paiement confirmé' }];
@@ -285,9 +286,9 @@ export async function seed({ reset = false } = {}) {
       paymentResult: { id: `seed_${i}`, status: 'succeeded', updateTime: createdAt.toISOString(), email: user.email },
       currency: env.currency,
       itemsPrice,
-      taxPrice: Math.round((itemsPrice - itemsPrice / (1 + env.taxRate)) * 100) / 100,
+      taxPrice: roundMoney(itemsPrice - itemsPrice / (1 + env.taxRate)),
       shippingPrice,
-      totalPrice: Math.round((itemsPrice + shippingPrice) * 100) / 100,
+      totalPrice: roundMoney(itemsPrice + shippingPrice),
       isPaid: true,
       paidAt: createdAt,
       orderStatus: status,

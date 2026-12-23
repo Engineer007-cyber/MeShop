@@ -22,7 +22,10 @@ function PriceRange({ bounds, value, onChange }) {
     if (debounced[0] !== value[0] || debounced[1] !== value[1]) onChange(debounced);
   }, [debounced]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const [min, max] = [bounds.min, Math.max(bounds.max, bounds.min + 1)];
+  // Large amounts (FCFA) move by 500; the ends are widened to stay on that grid.
+  const unit = bounds.max - bounds.min > 10000 ? 500 : 1;
+  const min = Math.floor(bounds.min / unit) * unit;
+  const max = Math.max(Math.ceil(bounds.max / unit) * unit, min + unit);
   const pct = (v) => ((v - min) / (max - min)) * 100;
   return (
     <div>
@@ -35,6 +38,7 @@ function PriceRange({ bounds, value, onChange }) {
             type="range"
             min={min}
             max={max}
+            step={unit}
             value={local[i]}
             aria-label={i ? 'Prix maximum' : 'Prix minimum'}
             onChange={(e) => {

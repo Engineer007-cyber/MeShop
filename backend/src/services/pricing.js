@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import { env } from '../config/env.js';
 import { Coupon, Product } from '../models/index.js';
-import { ApiError, round2 } from '../utils/http.js';
+import { ApiError } from '../utils/http.js';
 
 export const SHIPPING_METHODS = {
   standard: { label: 'Standard (3-5 jours)', price: () => env.standardShipping },
@@ -10,6 +10,10 @@ export const SHIPPING_METHODS = {
 
 export const formatMoney = (amount, currency = env.currency) =>
   new Intl.NumberFormat('fr-FR', { style: 'currency', currency }).format(amount || 0);
+
+/** Rounds to the smallest unit of the store currency: whole francs in XAF, cents in EUR. */
+const DIGITS = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: env.currency }).resolvedOptions().maximumFractionDigits;
+export const roundMoney = (n) => Math.round((Number(n) + Number.EPSILON) * 10 ** DIGITS) / 10 ** DIGITS;
 
 async function loadCoupon(code, itemsPrice) {
   if (!code) return { coupon: null, discount: 0 };
@@ -20,7 +24,7 @@ async function loadCoupon(code, itemsPrice) {
   if (coupon.usageLimit && coupon.usedCount >= coupon.usageLimit) return fail('Code promo épuisé');
   if (itemsPrice < coupon.minAmount) return fail(`Minimum d'achat de ${formatMoney(coupon.minAmount)} requis`);
   const raw = coupon.type === 'percent' ? (itemsPrice * coupon.value) / 100 : coupon.value;
-  return { coupon, discount: round2(Math.min(raw, itemsPrice)) };
+  return { coupon, discount: roundMoney(Math.min(raw, itemsPrice)) };
 }
 
 /**
@@ -65,26 +69,26 @@ export async function quoteCart(rawItems, { couponCode, shippingMethod = 'standa
       stock: resolved.stock,
       requestedQuantity: requested,
       quantity,
-      lineTotal: round2(resolved.unitPrice * quantity),
+      lineTotal: roundMoney(resolved.unitPrice * quantity),
     });
   }
 
   if (strict && issues.length) throw ApiError.conflict(issues[0].message);
 
   const purchasable = lines.filter((l) => l.quantity > 0);
-  const itemsPrice = round2(purchasable.reduce((s, l) => s + l.lineTotal, 0));
+  const itemsPrice = roundMoney(purchasable.reduce((s, l) => s + l.lineTotal, 0));
   const { coupon, discount, couponError } = await loadCoupon(couponCode, itemsPrice);
   if (strict && couponCode && couponError) throw ApiError.badRequest(couponError);
 
-  const afterDiscount = round2(itemsPrice - discount);
+  const afterDiscount = roundMoney(itemsPrice - discount);
   const method = SHIPPING_METHODS[shippingMethod] ? shippingMethod : 'standard';
   let shippingPrice = 0;
   if (purchasable.length) {
     shippingPrice = SHIPPING_METHODS[method].price();
     if (method === 'standard' && afterDiscount >= env.freeShippingThreshold) shippingPrice = 0;
   }
-  const taxPrice = round2(afterDiscount - afterDiscount / (1 + env.taxRate));
-  const totalPrice = round2(afterDiscount + shippingPrice);
+  const taxPrice = roundMoney(afterDiscount - afterDiscount / (1 + env.taxRate));
+  const totalPrice = roundMoney(afterDiscount + shippingPrice);
 
   return {
     lines,
@@ -96,7 +100,7 @@ export async function quoteCart(rawItems, { couponCode, shippingMethod = 'standa
     couponCode: coupon?.code || null,
     couponError: couponError || null,
     shippingMethod: method,
-    shippingPrice: round2(shippingPrice),
+    shippingPrice: roundMoney(shippingPrice),
     taxRate: env.taxRate,
     taxPrice,
     totalPrice,

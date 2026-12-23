@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { EmptyState, Img, QuantityInput } from '../components/ui';
 import { IndeterminateBar, ProgressBar, Skeleton } from '../components/motion';
 import { useAuth, useCart, useDocumentTitle, useStore } from '../hooks';
+import { formatPercent } from '../utils/format';
 
 function CartSkeleton() {
   return (
@@ -29,7 +30,7 @@ function CartSkeleton() {
 
 /** Free-shipping gauge: fills as the cart total approaches the threshold. */
 export function FreeShippingMeter({ cart, money }) {
-  const threshold = cart.freeShippingThreshold ?? 50;
+  const threshold = cart.freeShippingThreshold ?? 30000;
   const net = cart.itemsPrice - (cart.discountPrice || 0);
   const remaining = threshold - net;
   if (!cart.itemsCount) return null;
@@ -69,7 +70,7 @@ export function SummaryRows({ cart, money, showCoupon = true }) {
         <span className="font-medium">{cart.shippingPrice === 0 ? <span className="text-emerald-700">Offerte</span> : money(cart.shippingPrice)}</span>
       </div>
       <div className={row}>
-        <span className="text-muted">dont TVA ({Math.round((cart.taxRate ?? 0.2) * 100)} %)</span>
+        <span className="text-muted">dont TVA ({formatPercent(cart.taxRate ?? 0.1925)})</span>
         <span>{money(cart.taxPrice)}</span>
       </div>
       <div className="flex justify-between border-t border-cloud pt-3 text-lg font-bold">

@@ -259,7 +259,7 @@ export default function ProductDetail() {
             <StockBadge status={status} />
           </div>
           <DealTimer endsAt={product.dealEndsAt} />
-          <p className="text-xs text-muted">TVA incluse. Livraison offerte dès {money(config?.freeShippingThreshold ?? 50)}.</p>
+          <p className="text-xs text-muted">TVA incluse. Livraison offerte dès {money(config?.freeShippingThreshold ?? 30000)}.</p>
 
           {hasVariants && (
             <div>

@@ -7,7 +7,7 @@ const PAGES = {
     title: 'Livraison & retours',
     body: [
       ['Délais', 'Livraison standard en 3 à 5 jours ouvrés, express en 24 à 48 h. Un numéro de suivi vous est envoyé par email dès l’expédition.'],
-      ['Frais', 'La livraison standard est offerte dès 50 € d’achat (après remise). Sinon 4,99 € ; express 12,99 €.'],
+      ['Frais', 'La livraison standard est offerte dès 30 000 FCFA d’achat (après remise). Sinon 3 000 FCFA ; express 8 500 FCFA.'],
       ['Retours', 'Vous disposez de 30 jours après réception pour nous retourner un article non porté, dans son emballage d’origine. Le remboursement intervient sous 7 jours après réception du colis.'],
     ],
   },

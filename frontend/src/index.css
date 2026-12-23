@@ -81,7 +81,8 @@
   /* Login <-> register switch (see <AuthSwitcher>). Phone first: forms slide sideways under the banner. */
   .auth-switch { --auth-ease: cubic-bezier(0.76, 0, 0.24, 1); --auth-time: 0.55s; }
   .auth-pill { transition: transform var(--auth-time) cubic-bezier(0.34, 1.3, 0.64, 1); }
-  .auth-photo { transform: scale(1.18) translateX(5%); transition: transform calc(var(--auth-time) * 1.6) var(--auth-ease); }
+  .auth-photo { transform: scale(1.18) translateX(5%); transition: transform calc(var(--auth-time) * 1.6) var(--auth-ease), opacity var(--auth-time) ease; }
+  .auth-photo[data-active="false"] { opacity: 0; }
   .auth-switch[data-mode="register"] .auth-photo { transform: scale(1.18) translateX(-5%); }
   .auth-pane { transition: transform var(--auth-time) var(--auth-ease), opacity var(--auth-time) ease; }
   .auth-pane[data-active="false"] { position: absolute; inset: 0 0 auto 0; opacity: 0; pointer-events: none; }
@@ -127,12 +128,30 @@
   /* Scroll reveal: elements fade up once they enter the viewport (see <Reveal>) */
   .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
   .reveal.is-visible { opacity: 1; transform: none; }
+
+  /* Cards that arrive diagonally on scroll and settle slightly tilted (see <ObliqueReveal>) */
+  .oblique { opacity: 0; transition: transform 0.9s cubic-bezier(0.22, 1.2, 0.36, 1) var(--delay, 0ms), opacity 0.5s ease-out var(--delay, 0ms); }
+  .oblique-left { transform: translate(-45%, 90px) rotate(-16deg); }
+  .oblique-right { transform: translate(45%, 90px) rotate(16deg); }
+  .oblique-below { transform: translate(-12%, 150px) rotate(12deg); }
+  .oblique.is-visible { opacity: 1; transform: rotate(var(--tilt, 0deg)); }
+  .oblique.is-visible:hover { transform: translateY(-8px); transition-duration: 0.3s; transition-delay: 0s; }
+
+  /* Home page decor */
+  .slanted { clip-path: polygon(0 3.5vw, 100% 0, 100% calc(100% - 3.5vw), 0 100%); }
+  .glow { position: absolute; border-radius: 9999px; filter: blur(70px); pointer-events: none; animation: drift 16s ease-in-out infinite alternate; }
+  .marquee { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+  .marquee-band:hover .marquee { animation-play-state: paused; }
+  @keyframes drift { from { transform: translate(0, 0) scale(1) } to { transform: translate(40px, -30px) scale(1.15) } }
+  @keyframes marquee { to { transform: translateX(-50%) } }
 }
 
 /* Accessibility: honour the OS "reduce motion" setting */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
+  .oblique { opacity: 1; transform: rotate(var(--tilt, 0deg)); transition-delay: 0s !important; }
+  .marquee, .glow { animation: none !important; }
   .auth-switch *, .auth-stagger > * { transition-delay: 0s !important; animation-delay: 0s !important; }
 }
 

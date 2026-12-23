@@ -136,8 +136,8 @@ export function TableSkeleton({ rows = 6, cols = 5 }) {
 
 /* ---------- Motion ---------- */
 
-/** Fades its children up the first time they scroll into view. `delay` in ms allows staggering. */
-export function Reveal({ children, delay = 0, as: Tag = 'div', className = '', ...rest }) {
+/** [ref, visible]: visible turns true the first time the element scrolls into view. */
+function useInView() {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -155,10 +155,31 @@ export function Reveal({ children, delay = 0, as: Tag = 'div', className = '', .
     io.observe(el);
     return () => io.disconnect();
   }, []);
+  return [ref, visible];
+}
+
+/** Fades its children up the first time they scroll into view. `delay` in ms allows staggering. */
+export function Reveal({ children, delay = 0, as: Tag = 'div', className = '', ...rest }) {
+  const [ref, visible] = useInView();
   return (
     <Tag ref={ref} className={`reveal ${visible ? 'is-visible' : ''} ${className}`} style={{ transitionDelay: `${delay}ms` }} {...rest}>
       {children}
     </Tag>
+  );
+}
+
+/**
+ * Card that flies in diagonally and settles slightly tilted. `from`: left | right | below.
+ * The still outer box is the one observed: a card parked off-screen would never be "seen".
+ */
+export function ObliqueReveal({ children, from = 'left', tilt = 0, delay = 0, className = '' }) {
+  const [ref, visible] = useInView();
+  return (
+    <div ref={ref} className={className}>
+      <div className={`oblique oblique-${from} h-full ${visible ? 'is-visible' : ''}`} style={{ '--tilt': `${tilt}deg`, '--delay': `${delay}ms` }}>
+        {children}
+      </div>
+    </div>
   );
 }
 

@@ -29,7 +29,9 @@ npm run dev                  # API sur :5000 + front sur http://localhost:5173
 
 Ces identifiants ne valent qu'en développement. En production, le mot de passe administrateur vient de `SEED_ADMIN_PASSWORD` (12 caractères minimum), sans quoi les données de démo ne sont pas créées.
 
-Codes promo : `BIENVENUE10` (-10 %), `BIJOUX15` (-15 % dès 50 €), `MOINS5` (-5 € dès 30 €).
+Codes promo : `BIENVENUE10` (-10 %), `BIJOUX15` (-15 % dès 30 000 FCFA), `MOINS3000` (-3 000 FCFA dès 20 000 FCFA).
+
+Les prix sont en francs CFA (`CURRENCY=XAF`).
 
 En développement, sans clés Stripe/Razorpay, une **passerelle de paiement simulée** permet de tester tout le tunnel. Elle est toujours désactivée en production. Les emails (bienvenue, réinitialisation, statut de commande avec facture) sont affichés dans la console tant que SMTP n'est pas configuré.
 

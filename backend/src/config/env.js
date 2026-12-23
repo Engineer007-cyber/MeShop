@@ -35,11 +35,11 @@ export const env = {
   rateLimitMax: num(process.env.RATE_LIMIT_MAX, 100),
   rateLimitWindowMs: num(process.env.RATE_LIMIT_WINDOW_MS, 15 * 60 * 1000),
 
-  currency: (process.env.CURRENCY || 'EUR').toUpperCase(),
-  taxRate: num(process.env.TAX_RATE, 0.2),
-  freeShippingThreshold: num(process.env.FREE_SHIPPING_THRESHOLD, 50),
-  standardShipping: num(process.env.STANDARD_SHIPPING_PRICE, 4.99),
-  expressShipping: num(process.env.EXPRESS_SHIPPING_PRICE, 12.99),
+  currency: (process.env.CURRENCY || 'XAF').toUpperCase(),
+  taxRate: num(process.env.TAX_RATE, 0.1925),
+  freeShippingThreshold: num(process.env.FREE_SHIPPING_THRESHOLD, 30000),
+  standardShipping: num(process.env.STANDARD_SHIPPING_PRICE, 3000),
+  expressShipping: num(process.env.EXPRESS_SHIPPING_PRICE, 8500),
   lowStockThreshold: num(process.env.LOW_STOCK_THRESHOLD, 5),
 
   stripe: {

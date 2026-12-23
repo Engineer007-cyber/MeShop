@@ -30,7 +30,7 @@ export function useToast() {
 /** Store configuration (currency, gateways...) and a bound money formatter. */
 export function useStore() {
   const { data } = useConfigQuery();
-  const currency = data?.currency || 'EUR';
+  const currency = data?.currency || 'XAF';
   const money = useCallback((n) => formatMoney(n, currency), [currency]);
   return { config: data, currency, money };
 }
